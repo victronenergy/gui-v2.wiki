@@ -1,6 +1,7 @@
 instructions for device build (assumes that you've already enabled superuser and ssh access on the cerboGX according to the wiki instructions, and that you've downloaded the sdk .sh from http://updates.victronenergy.com/feeds/venus/testing/sdk/venus-dunfell-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.80~33.sh):
 
-`NEW SDK WITH QT6 SUPPORT:
+`
+NEW SDK WITH QT6 SUPPORT:
 
 # create venus dir for sdk:
 $ cd /opt
@@ -22,4 +23,5 @@ $ cmake --build .
 # scp the binary to device and run.
 $ scp bin/venus-gui-v2 root@192.168.5.96:~/
 $ ssh root@192.168.5.96
--> run with: `LANG="en_AU.utf8" QMLSCENE_DEVICE=softwarecontext ./venus-gui-v2` for now`
+-> run with: `LANG="en_AU.utf8" QMLSCENE_DEVICE=softwarecontext ./venus-gui-v2` for now
+`
