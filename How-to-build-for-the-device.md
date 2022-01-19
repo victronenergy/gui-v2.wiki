@@ -1,4 +1,4 @@
-instructions for device build (assumes that you've already enabled superuser and ssh access on the cerboGX according to the wiki instructions, and that you've downloaded the sdk .sh from http://updates.victronenergy.com/feeds/venus/testing/sdk/venus-dunfell-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.80~33.sh):
+instructions for device build (assumes that you've already enabled superuser and ssh access on the cerboGX according to the wiki instructions (https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk), and that you've downloaded the sdk .sh from http://updates.victronenergy.com/feeds/venus/testing/sdk/venus-dunfell-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.80~33.sh):
 
 ```
 NEW SDK WITH QT6 SUPPORT:
