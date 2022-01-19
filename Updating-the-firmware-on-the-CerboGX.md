@@ -1,8 +1,8 @@
     Updating the software on the CerboGX:
     
-    desktop $ scp venus-swu-einstein-20211207113338-v2.80_31.swu root@cerbo:/data/swu/
-    cerbo   # ln -s /data/swu /media/dataswu
-    cerbo   # /opt/victronenergy/swupdate-scripts/check-updates.sh -offline
+    desktop $ scp venus-swu-einstein-20211207113338-v2.80_31.swu root@cerbogx:/data/swu/
+    cerbogx # ln -s /data/swu /media/dataswu
+    cerbogx # /opt/victronenergy/swupdate-scripts/check-updates.sh -offline
     
     --
     
