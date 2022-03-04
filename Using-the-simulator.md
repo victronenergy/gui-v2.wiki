@@ -14,7 +14,7 @@ Assuming you are in the repo venus-docker directory:
 
     ./run.sh   # this runs the container as an interactive shell, so the commands below are within that shell
     ./start_services.sh   # start mqtt and other services 
-    ./simulate.sh p   # run the 'p' simulation  
+    ./simulate.sh r   # run the 'r' simulation  
 
 You should see output similar to: 
 
@@ -22,17 +22,21 @@ You should see output similar to:
     root@2b093a921ddf:~# ./start_services.sh 
      * Starting system message bus dbus                                                                                           [ OK ] 
      * Starting network daemon: mosquitto                                                                                         [ OK ] 
-    root@2b093a921ddf:~# ./simulate.sh p
+    root@2b093a921ddf:~# ./simulate.sh r
     Waiting for localsettings .
     Applying settings for this simulation...
     Starting the simulation, press ctrl+C to terminate.
     INFO:root:Opening recordings
-    INFO:root:Initialising service com.victronenergy.battery.ttyUSB3
-    INFO:root:Initialising service com.victronenergy.solarcharger.ttyUSB2
-    INFO:root:Initialising service com.victronenergy.tank.socketcan_can0_vi0_uc855_di2
-    INFO:root:Initialising service com.victronenergy.tank.socketcan_can0_vi1_uc855_di1
-    INFO:root:Initialising service com.victronenergy.tank.socketcan_can0_vi2_uc855_di0
-    INFO:root:Initialising service com.victronenergy.vebus.ttyUSB1
+    INFO:root:Initialising service com.victronenergy.solarcharger.ttyO0
+    INFO:root:Initialising service com.victronenergy.battery.ttyUSB0
+    INFO:root:Initialising service com.victronenergy.dcsystem.ttyS5
+    INFO:root:Initialising service com.victronenergy.tank.adc_builtin0_3
+    INFO:root:Initialising service com.victronenergy.temperature.adc_builtin0_8
+    INFO:root:Initialising service com.victronenergy.temperature.ruuvi_f00f00d00001
+    INFO:root:Initialising service com.victronenergy.temperature.ruuvi_f00f00d00002
+    INFO:root:Initialising service com.victronenergy.vebus.ttyO1
+    INFO:root:Initialising service com.victronenergy.tank.adc_builtin0_4
+    INFO:root:Initialising service com.victronenergy.temperature.adc_builtin0_7
     INFO:root:Stage set, starting simulation
 
 
