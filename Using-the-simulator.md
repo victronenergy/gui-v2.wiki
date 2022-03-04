@@ -64,6 +64,7 @@ https://github.com/victronenergy/venus-docker documents the available simulation
 dbus-spy (in the container root) is a super useful tool for checking the dbus values published by the simulations. 
 
 E.g. run the simulation in the background, then run dbus-spy:
+
     ./simulate.sh r &    
     dbus-spy
 
