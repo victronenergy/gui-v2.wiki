@@ -2,7 +2,7 @@ The simulator is run using the venus-docker project: https://github.com/victrone
 
 ## Running the simulator and connecting the app ##
 
-### To get started ###
+### Get started ###
 
     git clone https://github.com/victronenergy/venus-docker.git
     cd venus-docker
