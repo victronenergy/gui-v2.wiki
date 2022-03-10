@@ -27,6 +27,6 @@ $ ssh root@192.168.5.96
 
 # If you like, can also stop the built-in gui app
 svc -d /service/gui
-# Or start it again
+# Or start it again (or -t to restart without stopping first)
 svc -u /service/gui
 ```
