@@ -25,8 +25,8 @@ $ scp bin/venus-gui-v2 root@192.168.5.96:~/
 $ ssh root@192.168.5.96
 -> run with: `LANG="en_AU.utf8" QMLSCENE_DEVICE=softwarecontext ./venus-gui-v2` for now
 
-# Stop the built-in gui app
+# If you like, can also stop the built-in gui app
 svc -d /service/gui
-# Start the built-in gui app
+# Or start it again
 svc -u /service/gui
 ```
