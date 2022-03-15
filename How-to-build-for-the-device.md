@@ -23,7 +23,12 @@ $ cmake --build .
 # scp the binary to device and run.
 $ scp bin/venus-gui-v2 root@192.168.5.96:~/
 $ ssh root@192.168.5.96
--> run with: `LANG="en_AU.utf8" QMLSCENE_DEVICE=softwarecontext ./venus-gui-v2` for now
+-> run with: `LANG="en_AU.utf8" ./venus-gui-v2`
+-> Note that since the device doesn't support renderbuffers for multisampling,
+   there is visible aliasing on e.g. circular graph edges etc.
+   You can specify QMLSCENE_DEVICE=softwarecontext to use software rendering
+   which resolves the aliasing issue but will greatly reduce performance.
+   We need to solve this issue properly in the future.
 
 # If you like, can also stop the built-in gui app
 svc -d /service/gui
