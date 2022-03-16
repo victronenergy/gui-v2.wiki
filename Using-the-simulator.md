@@ -6,7 +6,7 @@ The simulator is run using the venus-docker project: https://github.com/victrone
 
     git clone https://github.com/victronenergy/venus-docker.git
     cd venus-docker
-    ./build.sh  # set up the container
+    ./build.sh  # set up the container (if you update the repo, run this again)
 
 ### Run a simulation ###
 
