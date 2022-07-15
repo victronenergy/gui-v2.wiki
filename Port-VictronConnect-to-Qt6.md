@@ -28,6 +28,11 @@
 	`libicudata.so.56 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libicudata.so.56 (0x00007f0a83db3000)`
 `dmcinnes@dmcinnes-System-Product-Name:~/git/victron/victronconnect$ `
 
+
+## Non-qt dependencies
+* QuaZip  - Qt/C++ wrapper for Minizip. Preliminary Qt 6 support is available as well, but not tested at all.
+
+
 ## Patches
 Victron have made many patches / modifications to qtconnectivity
 `diff /opt/Qt5.13.2/5.13.2/Src/qtconnectivity/src/bluetooth/ ext/qtconnectivity/src/bluetooth/`
