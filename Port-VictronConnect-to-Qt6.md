@@ -9,3 +9,21 @@
 `dmcinnes@dmcinnes-System-Product-Name:~/git/victron/victronconnect$ cd ./build/linux/VictronConnect.AppDir/`
 `dmcinnes@dmcinnes-System-Product-Name:~/git/victron/victronconnect/build/linux/VictronConnect.AppDir$ chmod a+x AppRun `
 `dmcinnes@dmcinnes-System-Product-Name:~/git/victron/victronconnect/build/linux/VictronConnect.AppDir$ ./AppRun `
+
+## Qt dependencies
+`dmcinnes@dmcinnes-System-Product-Name:~/git/victron/victronconnect$ ldd build/linux/VictronConnect | grep -i qt`
+	`libQt5BluetoothLocal.so.5 => not found`
+	`libQt5Quick.so.5 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libQt5Quick.so.5 (0x00007f0a892df000)`
+	`libQt5Charts.so.5 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libQt5Charts.so.5 (0x00007f0a88f23000)`
+	`libQt5Widgets.so.5 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libQt5Widgets.so.5 (0x00007f0a886ce000)`
+	`libQt5Gui.so.5 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libQt5Gui.so.5 (0x00007f0a87e82000)`
+	`libQt5SerialPort.so.5 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libQt5SerialPort.so.5 (0x00007f0a87c69000)`
+	`libQt5Qml.so.5 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libQt5Qml.so.5 (0x00007f0a875c8000)`
+	`libQt5Network.so.5 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libQt5Network.so.5 (0x00007f0a87218000)`
+	`libQt5Xml.so.5 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libQt5Xml.so.5 (0x00007f0a86fdc000)`
+	`libQt5Sql.so.5 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libQt5Sql.so.5 (0x00007f0a86d94000)`
+	`libQt5Core.so.5 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libQt5Core.so.5 (0x00007f0a865e4000)`
+	`libicui18n.so.56 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libicui18n.so.56 (0x00007f0a85b4e000)`
+	`libicuuc.so.56 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libicuuc.so.56 (0x00007f0a85796000)`
+	`libicudata.so.56 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libicudata.so.56 (0x00007f0a83db3000)`
+`dmcinnes@dmcinnes-System-Product-Name:~/git/victron/victronconnect$ `
