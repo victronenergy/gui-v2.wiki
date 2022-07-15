@@ -27,3 +27,11 @@
 	`libicuuc.so.56 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libicuuc.so.56 (0x00007f0a85796000)`
 	`libicudata.so.56 => /opt/Qt5.13.2/5.13.2/gcc_64/lib/libicudata.so.56 (0x00007f0a83db3000)`
 `dmcinnes@dmcinnes-System-Product-Name:~/git/victron/victronconnect$ `
+
+## Patches
+Victron have made many patches / modifications to qtconnectivity
+`diff /opt/Qt5.13.2/5.13.2/Src/qtconnectivity/src/bluetooth/ ext/qtconnectivity/src/bluetooth/`
+[diff.txt](https://github.com/victronenergy/gui-v2/files/9117036/diff.txt)
+
+
+
