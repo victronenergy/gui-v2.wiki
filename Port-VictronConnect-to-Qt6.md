@@ -39,4 +39,5 @@ Victron have made many patches / modifications to qtconnectivity
 [diff.txt](https://github.com/victronenergy/gui-v2/files/9117036/diff.txt)
 
 
-
+## TODO:
+- PlatformHelper::getMajorOsVersion() is broken for windows.
