@@ -4,6 +4,11 @@
     cerbogx # ln -s /data/swu /media/dataswu
     cerbogx # /opt/victronenergy/swupdate-scripts/check-updates.sh -offline
     cerbogx # /opt/victronenergy/swupdate-scripts/check-updates.sh -offline -update
+    ... after reboot:
+    cerbogx # /opt/victronenergy/swupdate-scripts/set-feed.sh testing
+    cerbogx # opkg update
+    cerbogx # opkg list | grep qt6
+    cerbogx # opkg install libqt6core5compat-qmlplugins libqt6mqtt6
     
     --
     
