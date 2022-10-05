@@ -8,7 +8,7 @@
     cerbogx # /opt/victronenergy/swupdate-scripts/set-feed.sh testing
     cerbogx # opkg update
     cerbogx # opkg list | grep qt6
-    cerbogx # opkg install libqt6core5compat-qmlplugins libqt6mqtt6
+    cerbogx # opkg install libqt6core5compat-qmlplugins libqt6mqtt6 qtsvg-qmlplugins libqt6virtualkeyboard-qmlplugins
     
     --
     
