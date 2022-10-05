@@ -3,6 +3,7 @@
     desktop $ scp venus-swu-einstein-20211207113338-v2.80_31.swu root@cerbogx:/data/swu/
     cerbogx # ln -s /data/swu /media/dataswu
     cerbogx # /opt/victronenergy/swupdate-scripts/check-updates.sh -offline
+    cerbogx # /opt/victronenergy/swupdate-scripts/check-updates.sh -offline -update
     
     --
     
