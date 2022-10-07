@@ -4,8 +4,8 @@ Linux:
 ~/git/victron$ cd gui-v2/
 ~/git/victron/gui-v2$ mkdir build
 ~/git/victron/gui-v2$ cd build/
-~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake ../
-~/git/victron/gui-v2/build$ make -j6
+~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake ..
+~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
 
 Note that you have to build QtMqtt for your development environment manually, as there is no prebuilt available from the installer.
