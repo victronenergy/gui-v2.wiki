@@ -18,7 +18,7 @@ cd qtmqtt
 git checkout 6.2.4
 mkdir build && cd build
 CALL "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64
-C:\Development\Qt\6.2.4\msvc_2019\bin\qt-configure-module.bat ..
+C:\Development\Qt\6.2.4\msvc2019_64\bin\qt-configure-module.bat ..
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 ```
