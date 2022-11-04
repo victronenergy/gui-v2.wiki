@@ -14,7 +14,7 @@ mosquitto_pub  -h localhost -m '' -t 'R/48e7da8861ff/solarcharger/258/Link/Charg
 --
 
 Every MQTT uid consists of the following parts:
-<prefix>/<vrm portal id>/<service id>/<device id>/<path>
+`<prefix>/<vrm portal id>/<service id>/<device id>/<path>`
 
 The prefix is one of: N (susbcribe to Notifications), R (Read current value), W (Write new value).
 The N prefix is always used with subscriptions (mosquitto_sub), whereas R and W are always published (mosquitto_pub).
@@ -28,4 +28,4 @@ The device id is specific to each device attached to each CerboGX.  So, the sola
 --
 
 Because the system service's device id is always 0, the path to the battery voltage value should always be:
-<prefix>/<portal id>/system/0/Battery/Voltage
+`<prefix>/<portal id>/system/0/Battery/Voltage`
