@@ -23,7 +23,13 @@ $ cmake --build .
 # scp the binary to device and run.
 $ scp bin/venus-gui-v2 root@192.168.5.96:~/
 $ ssh root@192.168.5.96
--> run with: `LANG="en_AU.utf8" ./venus-gui-v2`
+
+Run with:
+# ./venus-gui-v2
+or with:
+# ./venus-gui-v2 --mqtt 127.0.0.1
+for DBus vs MQTT backend, respectively.
+
 -> Note that since the device doesn't support renderbuffers for multisampling,
    there is visible aliasing on e.g. circular graph edges etc.
    You can specify QMLSCENE_DEVICE=softwarecontext to use software rendering
