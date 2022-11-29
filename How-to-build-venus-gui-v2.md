@@ -1,3 +1,5 @@
+## gui-v2 ##
+
 Linux:
 ```
 ~/git/victron$ git clone https://github.com/victronenergy/gui-v2.git
@@ -7,6 +9,8 @@ Linux:
 ~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake ../
 ~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
+
+## QtMqtt ##
 
 Note that you have to build QtMqtt for your development environment manually, as there is no prebuilt available from the installer.
 Some examples:
@@ -40,7 +44,10 @@ C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 Note that the vcvarsall.bat path may differ depending on which version of VS you have installed, e.g.:
 `CALL "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64`
 
-On Mac, pass the Qt installation dir when installing the library. E.g.
+Mac, after cloning qtmqtt.git as above, and assuming Qt6 installation in `~/Qt6/6.2.4/macos`:
 ```
-cmake --install . --prefix=/path/to/Qt/6.2.4/macos --verbose
+cd ~/Qt6/build-qtmqtt
+~/Qt6/6.2.4/macos/bin/qt-cmake /path/to/qtmqtt
+cmake --build .
+cmake --install . --prefix=~/Qt6/6.2.4/macos --verbose 
 ```
