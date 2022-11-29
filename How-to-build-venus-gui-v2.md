@@ -1,6 +1,6 @@
 ## gui-v2 ##
 
-Linux:
+### Linux ###
 ```
 ~/git/victron$ git clone https://github.com/victronenergy/gui-v2.git
 ~/git/victron$ cd gui-v2/
@@ -15,7 +15,8 @@ Linux:
 Note that you have to build QtMqtt for your development environment manually, as there is no prebuilt available from the installer.
 Some examples:
 
-Windows (msvc_2019)
+### Windows (msvc_2019) ###
+
 ```
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
@@ -27,7 +28,8 @@ C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 ```
 
-WebAssembly (on Windows)
+### WebAssembly (on Windows) ###
+
 ```
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
@@ -44,7 +46,10 @@ C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 Note that the vcvarsall.bat path may differ depending on which version of VS you have installed, e.g.:
 `CALL "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64`
 
-Mac, after cloning qtmqtt.git as above, and assuming Qt6 installation in `~/Qt6/6.2.4/macos`:
+### Mac ###
+
+After cloning qtmqtt.git as above, and assuming Qt6 installation in `~/Qt6/6.2.4/macos`:
+
 ```
 cd ~/Qt6/build-qtmqtt
 ~/Qt6/6.2.4/macos/bin/qt-cmake /path/to/qtmqtt
