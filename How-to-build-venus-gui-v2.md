@@ -37,6 +37,8 @@ C:\Development\Qt\6.2.4\wasm_32\bin\qt-configure-module.bat ..
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 ```
+Note that the vcvarsall.bat path may differ depending on which version of VS you have installed, e.g.:
+`CALL "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64`
 
 On Mac, pass the Qt installation dir when installing the library. E.g.
 ```
