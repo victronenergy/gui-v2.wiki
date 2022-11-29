@@ -56,3 +56,5 @@ cd ~/Qt6/build-qtmqtt
 cmake --build .
 cmake --install . --prefix=~/Qt6/6.2.4/macos --verbose 
 ```
+
+When building for Qt WASM on Mac, run `source /path/to/emsdk_env.sh` beforehand, and use the `qt-cmake` and `--prefix--` for the Qt WASM build instead of the desktop build.
