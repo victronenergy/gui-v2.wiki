@@ -40,5 +40,5 @@ C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 
 On Mac, pass the Qt installation dir when installing the library. E.g.
 ```
-cmake --install . --prefix=/Users/blam/Qt6/6.2.4/macos --verbose
+cmake --install . --prefix=/path/to/Qt/6.2.4/macos --verbose
 ```
