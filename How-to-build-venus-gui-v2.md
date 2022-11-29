@@ -46,7 +46,7 @@ C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 Note that the vcvarsall.bat path may differ depending on which version of VS you have installed, e.g.:
 `CALL "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64`
 
-### Mac ###
+### Linux / Mac ###
 
 After cloning qtmqtt.git as above, and assuming Qt6 installation in `~/Qt6/6.2.4/macos`:
 
