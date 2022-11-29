@@ -37,3 +37,8 @@ C:\Development\Qt\6.2.4\wasm_32\bin\qt-configure-module.bat ..
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 ```
+
+On Mac, pass the Qt installation dir when installing the library. E.g.
+```
+cmake --install . --prefix=/Users/blam/Qt6/6.2.4/macos --verbose
+```
