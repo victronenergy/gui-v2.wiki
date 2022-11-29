@@ -54,7 +54,7 @@ After cloning qtmqtt.git as above, and assuming Qt6 installation in `~/Qt6/6.2.4
 cd ~/Qt6/build-qtmqtt
 ~/Qt6/6.2.4/macos/bin/qt-cmake /path/to/qtmqtt
 cmake --build .
-cmake --install . --prefix=~/Qt6/6.2.4/macos --verbose 
+cmake --install . --prefix ~/Qt6/6.2.4/macos --verbose 
 ```
 
 When building for WebAssembly on Mac, run `source /path/to/emsdk_env.sh` beforehand, and use the `qt-cmake` and `--prefix` for the Qt WASM build (e.g. `~/Qt6/6.2.4/wasm_32`) instead of the desktop build.
