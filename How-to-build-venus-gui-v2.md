@@ -48,7 +48,7 @@ Note that the vcvarsall.bat path may differ depending on which version of VS you
 
 ### Linux / Mac ###
 
-After cloning qtmqtt.git as above, and assuming Qt6 installation in `~/Qt6/6.2.4/macos`:
+After cloning `qtmqtt.git` as above, and assuming Qt6 installation in `~/Qt6/6.2.4/macos`:
 
 ```
 cd ~/Qt6/build-qtmqtt
