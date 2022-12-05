@@ -10,6 +10,32 @@
 ~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
 
+### WebAssembly ###
+Build for WebAssembly using Qt 6.2.4 which requires the slightly older emscripten sdk version (2.0.14, as per https://doc.qt.io/qt-6.2/wasm.html).
+```
+To build:
+    - install emscripten SDK as documented in Qt For WebAssembly docs
+    - install Qt 6.2.4 with Qt For WebAssembly support
+      Note: Qt 6.2.2 suffers from QTBUG-98764 Flickable issue
+    - reboot machine
+    - run QtCreator, configure for WebAssembly target, release build
+
+    To deploy:
+    - place the following files in a separate directory:
+      qtloader.js
+      qtlogo.svg
+      venus-gui-v2.html
+      venus-gui-v2.js
+      venus-gui-v2.wasm
+
+    To run:
+    - C:\Development\emscripten\emsdk\python\3.9.2-1_64bit\python.exe \
+      C:/Development/emscripten/emsdk/upstream/emscripten/emrun.py \
+        --browser chrome --port 30000 --no_emrun_detect
+        --serve_after_close C:/path/to/deployment/dir/venus-gui-v2.html
+    - Note: any simple web server should suffice, if you don't have emrun.
+```
+
 ## QtMqtt ##
 
 Note that you have to build QtMqtt for your development environment manually, as there is no prebuilt available from the installer.
