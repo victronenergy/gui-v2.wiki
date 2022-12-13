@@ -11,7 +11,7 @@ After the new update is installed, the device will reboot.
 
 ## Install the Qt6 libraries ##
 
-We need the Qt6 libraries for running gui-v2.
+The new version probably won't have the Qt6 libaries, which we need for running gui-v2.
 
     cerbogx # /opt/victronenergy/swupdate-scripts/set-feed.sh candidate
     cerbogx # opkg update
