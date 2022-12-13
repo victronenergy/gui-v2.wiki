@@ -1,4 +1,4 @@
-    Updating the software on the CerboGX:
+# Updating via an image # 
     
     desktop $ scp venus-swu-einstein-20211207113338-v2.80_31.swu root@cerbogx:/data/swu/
     cerbogx # ln -s /data/swu /media/dataswu
