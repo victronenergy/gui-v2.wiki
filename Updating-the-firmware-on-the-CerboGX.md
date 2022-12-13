@@ -1,4 +1,4 @@
-# Updating via an image # 
+# Updating with an image # 
     
     desktop $ scp venus-swu-einstein-20211207113338-v2.80_31.swu root@cerbogx:/data/swu/
     cerbogx # ln -s /data/swu /media/dataswu
@@ -80,10 +80,11 @@
     
     The system is going down for reboot NOW!
     
-    --
+# Resetting the root password #
     
-    Note: after flash / software update, the root password will be lost (but root ssh keys will remain).
-    To set a password: https://www.victronenergy.com/live/ccgx:root_access
+After flash / software update, the root password will be lost (but root ssh keys will remain).
+
+To set a password: https://www.victronenergy.com/live/ccgx:root_access
     
     1) Go to settings/general
     2) Set access level to "User and installer" password ZZZ
