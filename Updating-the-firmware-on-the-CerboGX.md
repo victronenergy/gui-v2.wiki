@@ -16,6 +16,7 @@ The new version probably won't have the Qt6 libaries, which we need for running 
     cerbogx # /opt/victronenergy/swupdate-scripts/set-feed.sh candidate
     cerbogx # opkg update
     cerbogx # opkg install qtbase qtbase-plugins qtbase-qmlplugins qtdeclarative qtdeclarative-dev  qtdeclarative-plugins qtdeclarative-qmlplugins qtsvg qtsvg-plugins qtsvg-qmlplugins libqt6core5compat6 libqt6core5compat-plugins libqt6core5compat-qmlplugins libqt6mqtt6 libqt6mqtt-plugins libqt6mqtt-qmlplugins libqt6serialport6 libqt6serialport-plugins libqt6serialport-qmlplugins libqt6shadertools6 libqt6shadertools-plugins libqt6shadertools-qmlplugins libqt6virtualkeyboard6 libqt6virtualkeyboard-plugins libqt6virtualkeyboard-qmlplugins
+    opkg install mosquitto-clients            # install the mosquitto_sub and mosquitto_pub tools
 
 
 # Installing a fresh image # 
