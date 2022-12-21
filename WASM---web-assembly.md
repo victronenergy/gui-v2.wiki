@@ -1,5 +1,5 @@
     To build:
-    - install emscripten SDK as documented in Qt For WebAssembly docs
+    - install emscripten SDK as documented in Qt For WebAssembly docs https://doc.qt.io/qt-6/wasm.html
     - install Qt 6.2.4 with Qt For WebAssembly support
       Note: Qt 6.2.2 suffers from QTBUG-98764 Flickable issue
     - reboot machine
