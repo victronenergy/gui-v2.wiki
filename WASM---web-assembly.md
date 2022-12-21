@@ -1,3 +1,9 @@
+the way it works is:
+1) the C++ code in gui-v2 is compiled into webassembly+javascript.
+2) you load that webassembly+javascript application in your web-browser on the desktop
+3) that application will use a websocket to connect to the MQTT broker on the cerbo
+
+
     To build:
     - install emscripten SDK as documented in Qt For WebAssembly docs https://doc.qt.io/qt-6/wasm.html
     - install Qt 6.2.4 with Qt For WebAssembly support
