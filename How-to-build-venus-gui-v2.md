@@ -1,5 +1,7 @@
 ## gui-v2 ##
 
+Needs: qt5compat module installed for GraphicalEffects support!
+
 ### Linux ###
 ```
 ~/git/victron$ git clone https://github.com/victronenergy/gui-v2.git
