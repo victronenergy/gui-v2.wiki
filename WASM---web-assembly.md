@@ -13,8 +13,8 @@
 
 ### Linux build
 (I can't build from qt creator for some reason, probably my project build settings are wrong)
-. ~/git/emsdk/emsdk_env.sh
-/opt/Qt/Tools/CMake/bin/cmake ../ -DCMAKE_PREFIX_PATH:PATH=/opt/Qt/6.2.4/wasm_32 -DCMAKE_TOOLCHAIN_FILE:FILEPATH=/opt/Qt/6.2.4/wasm_32/lib/cmake/Qt6/qt.toolchain.cmake
+`. ~/git/emsdk/emsdk_env.sh`
+`/opt/Qt/Tools/CMake/bin/cmake ../ -DCMAKE_PREFIX_PATH:PATH=/opt/Qt/6.2.4/wasm_32 -DCMAKE_TOOLCHAIN_FILE:FILEPATH=/opt/Qt/6.2.4/wasm_32/lib/cmake/Qt6/qt.toolchain.cmake`
     
 ## To deploy
     - place the following files in a separate directory:
