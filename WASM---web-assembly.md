@@ -33,6 +33,5 @@
 dmcinnes@dmcinnes-System-Product-Name:~/git/victron/gui-v2/wasm$ . ~/git/emsdk/emsdk_env.sh
 dmcinnes@dmcinnes-System-Product-Name:~/git/victron/gui-v2/wasm$ /opt/Qt/Tools/CMake/bin/cmake ../ -DCMAKE_PREFIX_PATH:PATH=/opt/Qt/6.2.4/wasm_32 -DCMAKE_TOOLCHAIN_FILE:FILEPATH=/opt/Qt/6.2.4/wasm_32/lib/cmake/Qt6/qt.toolchain.cmake
 dmcinnes@dmcinnes-System-Product-Name:~/git/victron/gui-v2/wasm$ make -j
-
-dmcinnes@dmcinnes-System-Product-Name:~/git/victron/gui-v2/wasm$ ./cpython/python ~/git/emsdk/upstream/emscripten/emrun.py --browser chrome --port 30000 --no_emrun_detect --serve_after_close ./venus-gui-v2.html ? mqtt=ws://10.0.0.4:9001/
+dmcinnes@dmcinnes-System-Product-Name:~/git/victron/gui-v2/wasm$ python3 ~/git/emsdk/upstream/emscripten/emrun.py --browser chrome --port 30000 --no_emrun_detect --serve_after_close ./venus-gui-v2.html ? mqtt=ws://10.0.0.4:9001/
 ```
