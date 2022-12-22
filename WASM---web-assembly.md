@@ -1,17 +1,22 @@
-the way it works is:
+## Overview
 1) the C++ code in gui-v2 is compiled into webassembly+javascript.
 2) you load that webassembly+javascript application in your web-browser on the desktop
 3) that application will use a websocket to connect to the MQTT broker on the cerbo
 
 
-    To build:
+## To build
     - install emscripten SDK as documented in Qt For WebAssembly docs https://doc.qt.io/qt-6/wasm.html
     - install Qt 6.2.4 with Qt For WebAssembly support
       Note: Qt 6.2.2 suffers from QTBUG-98764 Flickable issue
     - reboot machine
     - run QtCreator, configure for WebAssembly target, release build
+
+### Linux build
+(I can't build from qt creator for some reason, probably my project build settings are wrong)
+. ~/git/emsdk/emsdk_env.sh
+/opt/Qt/Tools/CMake/bin/cmake ../ -DCMAKE_PREFIX_PATH:PATH=/opt/Qt/6.2.4/wasm_32 -DCMAKE_TOOLCHAIN_FILE:FILEPATH=/opt/Qt/6.2.4/wasm_32/lib/cmake/Qt6/qt.toolchain.cmake
     
-    To deploy:
+## To deploy
     - place the following files in a separate directory:
       qtloader.js
       qtlogo.svg
