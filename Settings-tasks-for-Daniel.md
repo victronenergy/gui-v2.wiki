@@ -1,7 +1,9 @@
 - GSM Modem (PageSettingsGsm.qml)
 - VRM online portal (PageSettingsLogger.qml)
-- Energy meters (PageSettingsCGwacsOverview.qml, PageSettingsCGwacs.qml)
 - Tank pump (PageSettingsTankPump.qml)
-- Generator start/stop (PageRelayGenerator.qml, PageGenerator.qml)
 - PV inverters (PageSettingsFronius.qml, PageSettingsFroniusShowIpAdressess.qml, PageSettingsFroniusSetIpAddresses.qml, PageSettingsFroniusInverters.qml, PageSettingsFroniusInverter.qml)
 - Modbus TCP devices (PageSettingsModbus.qml, PageSettingsModbusDevices.qml)
+
+Done:
+- Energy meters (PageSettingsCGwacsOverview.qml, PageSettingsCGwacs.qml)
+- Generator start/stop (PageRelayGenerator.qml, PageGenerator.qml)
