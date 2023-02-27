@@ -1,3 +1,7 @@
+## Development / Testing Tips And Tricks ##
+
+### How to add a dbus data point ###
+
 see: https://github.com/victronenergy/localsettings
 
 dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "CGwacs/DeviceIds", "default": "1,2,3,4,5,6"}]'
@@ -41,3 +45,9 @@ dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "CGwacs/Dev
 		/L2/ServiceType
 		dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "Devices/cgwacs_1/L2/ServiceType", "default": "pvinverter"}]'
 		dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "Devices/cgwacs_2/L2/ServiceType", "default": "grid"}]'
+
+### Searching for duplicate translation strings ###
+
+`find . -name "*.qml" -exec grep "//%" {} ; | sed -Ez 's/[:blank:](https://github.com/victronenergy/gui-v2/wiki/%3Ablank%3A)+([/])//g' | sort`
+
+
