@@ -86,3 +86,42 @@ cmake --install . --prefix ~/Qt6/6.2.4/macos --verbose
 ```
 
 When building for WebAssembly, run `source /path/to/emsdk_env.sh` beforehand, and use the `qt-cmake` and `--prefix` for the Qt WASM build (e.g. `~/Qt6/6.2.4/wasm_32`) instead of the desktop build.
+
+### Building For CerboGX Device ###
+
+instructions for device build (assumes that you've already enabled superuser and ssh access on the cerboGX according to the wiki instructions (https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk), and that you've downloaded the new (Qt6-based) SDK.
+
+```
+NEW SDK WITH QT6 SUPPORT:
+
+# create venus dir for sdk:
+$ cd /opt
+$ sudo mkdir venus
+
+# extract the sdk
+$ cd ~ # or wherever you downloaded the sdk .sh
+$ ./venus-dunfell-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.80_33.sh
+
+# source the sdk env and build
+$ . /opt/venus/dunfell-arm-cortexa7hf-neon-vfpv4/environment-setup-cortexa7hf-neon-vfpv4-ve-linux-gnueabi
+$ cd ~/gui-v2 # or wherever your code repository is
+$ mkdir build
+$ cd build
+$ cmake ../
+$ cmake --build .
+
+# scp the binary to device and run.
+$ scp bin/venus-gui-v2 root@cerbogx:~/
+$ ssh root@cerbogx
+
+Run with:
+# ./venus-gui-v2
+or with:
+# ./venus-gui-v2 --mqtt 127.0.0.1
+for DBus vs MQTT backend, respectively.
+
+# If you like, can also stop the built-in gui app
+svc -d /service/gui
+# Or start it again (or -t to restart without stopping first)
+svc -u /service/gui
+```
