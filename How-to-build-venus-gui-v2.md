@@ -1,6 +1,6 @@
 ## gui-v2 ##
 
-Needs: qt5compat module installed for GraphicalEffects support!
+Note: device needs qt5compat module installed for GraphicalEffects support!
 
 ### Linux ###
 ```
