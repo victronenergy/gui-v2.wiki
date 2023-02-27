@@ -52,6 +52,6 @@ dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "CGwacs/Dev
 
 ### Searching for duplicate translation strings ###
 
-`find . -name "*.qml" -exec grep "//%" {} ; | sed -Ez 's/[:blank:](https://github.com/victronenergy/gui-v2/wiki/%3Ablank%3A)+([/])//g' | sort`
+`find . -name "*.qml" -exec grep "//%" {} ; | sed -Ez 's/[ ]( )+([/])//g' | sort`
 
 
