@@ -8,7 +8,7 @@ If you wish to connect to the VRM broker using the WebAssembly build, you need t
 4. Construct a percent-encoded VRM username by prefixing your login email address with "vrmlogin_live_" and replacing the @ symbol with %40 e.g. if your email address is `somebody@example.com` then the VRM username will be `vrmlogin_live_somebody%40example.com`
 5. Open the "developer tools / console" in the browser, and run the following: `console.log(localStorage["vrm.prod.storage.token"])`. Copy down the result value (but without the speech quotes) - it should be a very long authentication token string, a VRM token
 6. Open notepad and construct a query string which looks like: `?id=vrm_portal_id&user=vrm_username&pass=vrm_token` where the `vrm_portal_id` was ascertained in step 3, the `vrm_username` was ascertained in step 4, and the `vrm_token` was ascertained in step 5.
-7. Run the gui-v2 webassembly application in your browser (e.g. served by emrun or other webserver) and then paste in the query string you have constructed at the end, for example: `http://localhost:30000/venus-gui-v2.html?id=abcdef123456&user=vrmlogin_live_somebody%40example.com&pass=longtokenstring`
+7. Run the gui-v2 webassembly application in your browser (e.g. served by emrun or other webserver) and then paste in the query string you have constructed at the end, for example: `http://localhost:30000/venus-gui-v2.html?id=abcdef123456&user=vrmlogin_live_somebody%40example.com&pass=longtokenstring`.  Press enter to reload the application with those parameters.
 
 Note that in future, there will be a button you can click in the VRM website which will launch the application automatically with the required information passed securely to it, and the above process will no longer be required.
 
