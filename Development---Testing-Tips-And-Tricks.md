@@ -6,7 +6,7 @@ If you wish to connect to the VRM broker using the WebAssembly build, you need t
 2. Click on the installation you wish to connect to, then click on Device List in the left-hand side, then click the Gateway device
 3. Copy the value shown for "VRM portal ID"
 4. Open the "developer tools / console" in the browser, and run the following: `console.log(localStorage["vrm.prod.storage.token"])`. Copy down the result value (but without the speech quotes) - it should be a very long authentication token string, a VRM token
-5. Construct a VRM username by prefixing your login email address with "vrmlogin_live_" e.g. if your email address is somebody@example.com then the VRM username will be vrmlogin_live_somebody@example.com
+5. Construct a percent-encoded VRM username by prefixing your login email address with "vrmlogin_live_" and replacing the @ symbol with %40 e.g. if your email address is `somebody@example.com` then the VRM username will be `vrmlogin_live_somebody%40example.com`
 6. Open notepad and construct a query string which looks like: ?id=vrm_portal_id&user=mqtt_username&pass=vrm_token
 7. Run the gui-v2 webassembly application in your browser (e.g. served by emrun or other webserver) and then paste in the query string you have constructed at the end, for example: http://localhost:30000/venus-gui-v2.html?id=vrm_portal_id&user=vrm_username&pass=vrm_token
 
