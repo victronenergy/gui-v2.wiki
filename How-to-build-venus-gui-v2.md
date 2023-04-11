@@ -38,6 +38,15 @@ To build:
     - Note: any simple web server should suffice, if you don't have emrun.
 ```
 
+#### Serving the WebAssembly Application
+
+The WebAssembly application needs to be served by a webserver.
+
+On desktop, you can serve it with emrun or another local webserver (see the instructions above).
+
+The CerboGX has its own nginx HTTP server, and by default serves the content from `/var/www/venus/gui-beta` to the path `http://<ip_address>/wasm`.
+If you rebuild the WebAssembly application locally and want to test using e.g. Android Chrome or iOS Safari, you may replace the .js/.wasm blobs under `/var/www/venus/gui-beta` and reboot the CerboGX before browsing to `http://<ip_address>/wasm` with your mobile device.
+
 ## QtMqtt ##
 
 Note that you have to build QtMqtt for your development environment manually, as there is no prebuilt available from the installer.
@@ -86,15 +95,6 @@ cmake --install . --prefix ~/Qt6/6.2.4/macos --verbose
 ```
 
 When building for WebAssembly, run `source /path/to/emsdk_env.sh` beforehand, and use the `qt-cmake` and `--prefix` for the Qt WASM build (e.g. `~/Qt6/6.2.4/wasm_32`) instead of the desktop build.
-
-## Serving the WebAssembly Application
-
-The WebAssembly application needs to be served by a webserver.
-
-On desktop, you can serve it with emrun or another local webserver (see the instructions above).
-
-The CerboGX has its own nginx HTTP server, and by default serves the content from `/var/www/venus/gui-beta` to the path `http://<ip_address>/wasm`.
-If you rebuild the WebAssembly application locally and want to test using e.g. Android Chrome or iOS Safari, you may replace the .js/.wasm blobs under `/var/www/venus/gui-beta` and reboot the CerboGX before browsing to `http://<ip_address>/wasm` with your mobile device.
 
 ### Building For CerboGX Device ###
 
