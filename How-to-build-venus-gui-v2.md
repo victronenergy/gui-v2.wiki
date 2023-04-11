@@ -45,8 +45,8 @@ The WebAssembly application needs to be served by a webserver.
 
 On desktop, you can serve it with emrun or another local webserver (see the instructions above).
 
-The CerboGX has its own nginx HTTP server, and by default serves the content from `/var/www/venus/gui-beta` to the path `http://<ip_address>/wasm`.
-If you rebuild the WebAssembly application locally and want to test using e.g. Android Chrome or iOS Safari, you may replace the .js/.wasm blobs under `/var/www/venus/gui-beta` and reboot the CerboGX before browsing to `http://<ip_address>/wasm` with your mobile device.
+The CerboGX has its own nginx HTTP server, and by default serves the content from `/var/www/venus/gui-beta` to the path `http://<ip_address>/gui-beta/`.
+If you rebuild the WebAssembly application locally and want to test using e.g. Android Chrome or iOS Safari, you may replace the .js/.wasm blobs under `/var/www/venus/gui-beta` and reboot the CerboGX before browsing to `http://<ip_address>/gui-beta/` with your mobile device.
 
 ## QtMqtt ##
 
