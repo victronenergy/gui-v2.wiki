@@ -75,7 +75,6 @@ git checkout 6.2.4
 mkdir build && cd build
 CALL "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64
 C:\Development\emscripten\emsdk\emsdk_env.bat
-set PATH=C:\Development\Qt\Tools\CMake_64\bin;%PATH%C:\Development\emscripten\emsdk\emsdk_env.bat
 set PATH=C:\Development\Qt\Tools\CMake_64\bin;%PATH%
 C:\Development\Qt\6.2.4\wasm_32\bin\qt-configure-module.bat ..
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
