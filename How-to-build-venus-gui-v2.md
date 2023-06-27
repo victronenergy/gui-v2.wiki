@@ -9,15 +9,14 @@ There are two targets / build types:
 
 This chapter instructs how to build the guiv2 with a GX device as the target to run it on.
 
-To build it, your host must have the Venus OS SDK installed. Note that that SDK is only available for hosts (= laptops) running linux, either bare metal or as VM. And requires an intel processor. So for example using a Apple M2 for building it is not going to work.
+Requirements:
 
-To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk).
+1. Your host must have the Venus OS SDK installed. Note that that SDK is only available for hosts (= laptops) running linux, either bare metal or as VM. And requires an intel processor. So for example using a Apple M2 for building it is not going to work. To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk). Make sure to use a recent one, ie v3.10 or later, due to Qt6 support.
+2. SSH access onto GX device.
+3. Install Qt6 libraries onto the GX device, [instructions here](https://github.com/victronenergy/gui-v2/wiki/Updating-the-firmware-on-the-CerboGX).
 
-Make sure to use a recent one, ie v3.10 or later. 
-
+Instructions for first building and then running the gui:
 ```
-NEW SDK WITH QT6 SUPPORT:
-
 # create venus dir for sdk:
 $ cd /opt
 $ sudo mkdir venus
