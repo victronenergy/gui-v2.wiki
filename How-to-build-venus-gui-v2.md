@@ -2,14 +2,18 @@
 
 There are two targets / build types:
 
-1. Building to run on a GX device, a binary that runs on ARM, requires Qt6 installed on the GX device, and uses the local display (effectively the Ekrano GX display and the GX Touch 50 and GX Touch 70).
+1. Building to run on a GX device itself, and displaying on the local display. So Ekrano GX and/or Cerbo with GX Touch 50 and GX Touch 70.
 2. Building the WebAssembly build, which might be hosted on the GX device, but in the end runs in a browser and gets data over MQTT.
-
-Note: device needs qt5compat module installed for GraphicalEffects support!
 
 ### Building for GX Device ###
 
-instructions for device build (assumes that you've already enabled superuser and ssh access on the cerboGX according to the wiki instructions (https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk), and that you've downloaded the new (Qt6-based) SDK.
+This chapter instructs how to build the guiv2 with a GX device as the target to run it on.
+
+To build it, your host must have the Venus OS SDK installed. Note that that SDK is only available for hosts (= laptops) running linux, either bare metal or as VM. And requires an intel processor. So for example using a Apple M2 for building it is not going to work.
+
+To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk).
+
+Make sure to use a recent one, ie v3.10 or later. 
 
 ```
 NEW SDK WITH QT6 SUPPORT:
