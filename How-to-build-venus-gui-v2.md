@@ -1,8 +1,13 @@
 ## gui-v2 ##
 
+There are two targets / build types:
+
+1. Building to run on a GX device, a binary that runs on ARM, requires Qt6 installed on the GX device, and uses the local display (effectively the Ekrano GX display and the GX Touch 50 and GX Touch 70).
+2. Building the WebAssembly build, which might be hosted on the GX device, but in the end runs in a browser and gets data over MQTT.
+
 Note: device needs qt5compat module installed for GraphicalEffects support!
 
-### Building For CerboGX Device ###
+### Building for GX Device ###
 
 instructions for device build (assumes that you've already enabled superuser and ssh access on the cerboGX according to the wiki instructions (https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk), and that you've downloaded the new (Qt6-based) SDK.
 
@@ -51,7 +56,7 @@ svc -u /service/gui
 ~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
 
-### WebAssembly ###
+### Building for WebAssembly ###
 Build for WebAssembly using Qt 6.2.4 which requires the slightly older emscripten sdk version (2.0.14, as per https://doc.qt.io/qt-6.2/wasm.html).
 ```
 To build:
