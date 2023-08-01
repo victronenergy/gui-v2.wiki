@@ -77,3 +77,14 @@ To see output similar to this:
 ![image](https://user-images.githubusercontent.com/1260099/156683179-169914a3-4ab5-4b1f-9c35-580eb0f560af.png)
 
 
+# Non-simulator data emulation
+
+Some things can be tested on the CerboGX via the /opt/victronenergy scripts.
+
+To add a vecan device:
+    /opt/victronenergy/vecan-dbus/vecan-dbus -c socketcan:can1
+
+To add a rvc device:
+    /opt/victronenergy/dbus-rv-c/dbus-rv-c -c socketcan:can1
+
+Now if you go to Settings > Services, you should see devices appear below the "Console on VE.Direct 1" list item.
