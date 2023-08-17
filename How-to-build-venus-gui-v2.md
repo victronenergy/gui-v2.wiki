@@ -130,6 +130,11 @@ C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 Note that the vcvarsall.bat path may differ depending on which version of VS you have installed, e.g.:
 `CALL "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64`
 
+#### Qt 6.5.2 and Windows 11 quirks #####
+- Building qtmqtt 6.5.2 for wasm_singlethread on Windows 11 seems to have a couple of quirks.
+- First, need to edit `~/Qt/6.5.2/wasm_singlethread/lib/cmake/Qt6BuildInternals/QtBuildInternalsExtra.cmake1` to ensure that the Qt paths are properly escaped (e.g. "C:\\Development\\Qt\\6.5.2\\wasm_singlethread" instead of "C:\Development\Qt\6.5.2\wasm_singlethread"
+- Second, need to specify an install prefix manually (e.g. `C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --prefix "C:\\Development\\Qt\\6.5.2\\wasm_singlethread" --verbose` for the final step).
+
 ### Linux / Mac ###
 
 After cloning `qtmqtt.git` as above, and assuming Qt6 installation in `~/Qt6/6.2.4/macos`:
