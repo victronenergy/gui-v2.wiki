@@ -134,6 +134,7 @@ Note that the vcvarsall.bat path may differ depending on which version of VS you
 - Building qtmqtt 6.5.2 for wasm_singlethread on Windows 11 seems to have a couple of quirks.
 - First, need to edit `~/Qt/6.5.2/wasm_singlethread/lib/cmake/Qt6BuildInternals/QtBuildInternalsExtra.cmake1` to ensure that the Qt paths are properly escaped (e.g. `C:\\Development\\Qt\\6.5.2\\wasm_singlethread` instead of `C:\Development\Qt\6.5.2\wasm_singlethread`
 - Second, need to specify an install prefix manually (e.g. `C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --prefix "C:\\Development\\Qt\\6.5.2\\wasm_singlethread" --verbose` for the final step).
+- See https://github.com/victronenergy/gui-v2/issues/441#issuecomment-1681609453 for full instructions of building gui-v2 with Qt 6.5.2 wasm_singlethread
 
 ### Linux / Mac ###
 
