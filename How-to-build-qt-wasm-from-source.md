@@ -17,6 +17,10 @@
 
 `dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6$ ../configure`
 
+`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6$ cmake --build . --parallel 4`
+
+`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6$ sudo cmake --install .`
+
 2. dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/qt6-wasm-build$ CMAKE_PREFIX_PATH=/usr/local/Qt-6.5.3/lib/ QT_HOST_PATH=/usr/local/Qt-6.5.3/ ../configure -platform wasm-emscripten
 
 3. dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/qt6-wasm-build$ cmake --build . --parallel
