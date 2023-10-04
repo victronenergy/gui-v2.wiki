@@ -18,9 +18,9 @@ You need to build qt for the host first i.e. configure, make, make install.
 
 `dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6$ ../configure`
 
-`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6$ cmake --build . --parallel 4`
+`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6$ cmake --build . --parallel`
 
-`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6$ sudo cmake --install .`
+`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6$ sudo /opt/cmake-3.27.4-linux-x86_64/bin/cmake --install .`
 
 ### wasm build
 
