@@ -1,5 +1,5 @@
-### You need to build qt for the host first
-i.e. configure, make, make install. 
+### Host build
+You need to build qt for the host first i.e. configure, make, make install. 
    - I checked out the qt source with git, following the instructions at: https://wiki.qt.io/Building_Qt_6_from_Git.
    - There were a bunch of packages missing from my build pc that are needed to build qt. 
    - I had to do this: `sudo apt install gperf libcups2-dev libxkbcommon-dev libnss3-dev libdrm-dev`
@@ -22,9 +22,15 @@ i.e. configure, make, make install.
 
 `dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6$ sudo cmake --install .`
 
-2. dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/qt6-wasm-build$ CMAKE_PREFIX_PATH=/usr/local/Qt-6.5.3/lib/ QT_HOST_PATH=/usr/local/Qt-6.5.3/ ../configure -platform wasm-emscripten
+### wasm build
 
-3. dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/qt6-wasm-build$ cmake --build . --parallel
+`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/$ mkdir qt6-wasm-build`
 
-4. dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/qt6-wasm-build$ sudo /opt/cmake-3.27.4-linux-x86_64/bin/cmake --install .
+`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/$ cd qt6-wasm-build`
+
+`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/qt6-wasm-build$ CMAKE_PREFIX_PATH=/usr/local/Qt-6.5.3/lib/ QT_HOST_PATH=/usr/local/Qt-6.5.3/ ../configure -platform wasm-emscripten`
+
+`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/qt6-wasm-build$ cmake --build . --parallel`
+
+`dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/qt6-wasm-build$ sudo /opt/cmake-3.27.4-linux-x86_64/bin/cmake --install .`
 
