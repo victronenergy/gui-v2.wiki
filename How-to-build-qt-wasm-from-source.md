@@ -22,6 +22,8 @@ You need to build qt for the host first i.e. configure, make, make install.
 
 `dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6$ sudo /opt/cmake-3.27.4-linux-x86_64/bin/cmake --install .`
 
+On ubuntu, this installs qt to: /usr/local/Qt-6.5.3/
+
 ### wasm build
 
 `dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/$ mkdir qt6-wasm-build`
