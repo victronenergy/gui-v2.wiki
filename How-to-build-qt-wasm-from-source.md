@@ -1,4 +1,4 @@
-## You need to build qt for the host first
+### You need to build qt for the host first
 i.e. configure, make, make install. 
    - I checked out the qt source with git, following the instructions at: https://wiki.qt.io/Building_Qt_6_from_Git.
    - There were a bunch of packages missing from my build pc that are needed to build qt. 
