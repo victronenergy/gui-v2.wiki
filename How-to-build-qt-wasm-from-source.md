@@ -24,6 +24,8 @@ You need to build qt for the host first i.e. configure, make, make install.
 
 On ubuntu, this installs qt to: /usr/local/Qt-6.5.3/, which is handy as it doesn't clash with the qt MaintenanceTool's installations, which go to /opt/Qt/6.5.3.
 
+### Patch
+To fix the keyboard issue, apply this patch: https://code.qt.io/cgit/qt/qtbase.git/commit/?h=6.5&id=110286341a0a745aa505a10cd39eb56148e53d9f
 ### wasm build
 
 `dmcinnes@dmcinnes-System-Product-Name:/mnt/md0/git/qt6/$ mkdir qt6-wasm-build`
