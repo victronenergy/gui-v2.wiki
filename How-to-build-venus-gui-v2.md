@@ -112,6 +112,7 @@ C:\Development\Qt\6.2.4\msvc2019_64\bin\qt-configure-module.bat ..
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 ```
+Note: for debug builds, add `--config Debug` to the last two cmake commands.
 
 ### WebAssembly (on Windows) ###
 
