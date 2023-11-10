@@ -28,6 +28,8 @@ $ ./venus-dunfell-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.80_33.sh
 # source the sdk env and build
 $ . /opt/venus/dunfell-arm-cortexa7hf-neon-vfpv4/environment-setup-cortexa7hf-neon-vfpv4-ve-linux-gnueabi
 $ cd ~/gui-v2 # or wherever your code repository is
+$ git checkout -b main origin/main
+$ git submodule update --init
 $ mkdir build
 $ cd build
 $ cmake ../
@@ -53,6 +55,7 @@ svc -u /service/gui
 ```
 ~/git/victron$ git clone https://github.com/victronenergy/gui-v2.git
 ~/git/victron$ cd gui-v2/
+~/git/victron/gui-v2$ git submodule update --init
 ~/git/victron/gui-v2$ mkdir build
 ~/git/victron/gui-v2$ cd build/
 ~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake ../
@@ -64,7 +67,7 @@ Build for WebAssembly using Qt 6.2.4 which requires the slightly older emscripte
 ```
 To build:
     - install emscripten SDK as documented in Qt For WebAssembly docs
-    - install Qt 6.2.4 with Qt For WebAssembly support
+    - install Qt 6.2.4 with Qt For WebAssembly support (including QtWebSockets optional module)
       Note: Qt 6.2.2 suffers from QTBUG-98764 Flickable issue
     - build and install QtMqtt for Qt for WebAssembly as described below
     - reboot machine
