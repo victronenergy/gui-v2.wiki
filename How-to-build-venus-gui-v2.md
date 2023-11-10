@@ -68,7 +68,9 @@ To build:
       Note: Qt 6.2.2 suffers from QTBUG-98764 Flickable issue
     - build and install QtMqtt for Qt for WebAssembly as described below
     - reboot machine
-    - run QtCreator, configure for WebAssembly target, release build
+    - run QtCreator, under Tools->Options->Devices->WebAssembly point QtCreator at your emscripten SDK, restart QtCreator
+    - open gui-v2 project (CMakeLists.txt file) in QtCreator, configure gui-v2 for WebAssembly target, release build
+    -> NOTE: on Mac OS X and Linux, you may have to start QtCreator using a terminal from which you have sourced the emsdk_env.sh!
 
     To deploy:
     - place the following files in a separate directory:
