@@ -154,14 +154,23 @@ cmake --install . --prefix ~/Qt6/6.2.4/macos --verbose
 ```
 ### WebAssembly (on Linux / Mac) ###
 
-When building for WebAssembly, run `source /path/to/emsdk_env.sh` beforehand, and use the `qt-cmake` and `--prefix` for the Qt WASM build (e.g. `~/Qt6/6.2.4/wasm_32`) instead of the desktop build.
+When building for WebAssembly, run `source /path/to/emsdk_env.sh` before building to ensure that the emscripten toolchain is found, and use the `qt-cmake` and `--prefix` for the Qt WASM build (e.g. `~/Qt6/6.2.4/wasm_32`) instead of the desktop build.
 
 e.g.:
 
 ```
-source /path/to/emsdk_env.sh
+# assumes Qt For WebAssembly 6.2.4 is installed under ~/Qt6/6.2.4/wasm_32
+cd ~/Qt6/
+git clone https://github.com/qt/qtmqtt.git
+cd qtmqtt
+git checkout 6.2.4
+cd ~/Qt6/
+mkdir -p build-qtmqtt
+
+# assumes you have installed emscripten to ~/emscripten/emsdk
+source ~/emcripten/emsdk/emsdk_env.sh
 cd ~/Qt6/build-qtmqtt
-~/Qt6/6.2.4/wasm_32/bin/qt-cmake /path/to/qtmqtt
+~/Qt6/6.2.4/wasm_32/bin/qt-cmake ~/Qt6/qtmqtt
 cmake --build .
 cmake --install . --prefix ~/Qt6/6.2.4/wasm_32 --verbose
 ```
