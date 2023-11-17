@@ -16,6 +16,9 @@ Note that in future, there will be a button you can click in the VRM website whi
 
 To test some temperature sensors and relay settings: Run /opt/victronenergy/dbus-recorder/startdemo.sh 2 to add a 'Fridge' temperature sensor relay to the relay settings.
 
+To add a datapoint to a demo, edit /opt/victronenergy/dbus-recorder/demo2_vebus.csv
+
+
 ### How to add a dbus data point ###
 
 see: https://github.com/victronenergy/localsettings
