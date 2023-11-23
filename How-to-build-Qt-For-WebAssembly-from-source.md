@@ -1,3 +1,8 @@
+### FOR SDK CREATION ONLY
+
+If you are just building gui-v2 yourself, these instructions are not required.
+These instructions are only required if you are creating an SDK with a patched/modified Qt.
+
 ### Host build
 
 You need to build qt for the host first i.e. configure, make, make install. 
