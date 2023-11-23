@@ -11,7 +11,7 @@ This chapter instructs how to build the guiv2 with a GX device as the target to 
 
 Requirements:
 
-1. Your host must have the Venus OS SDK installed. Note that that SDK is only available for hosts (= laptops) running linux, either bare metal or as VM. And requires an intel processor. So for example using a Apple M2 for building it is not going to work. To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk). Make sure to use a recent one, ie v3.10 or later, due to Qt6 support.
+1. Your host must have the Venus OS SDK installed. Note that that SDK is only available for hosts (= laptops) running linux, either bare metal or as VM. And requires an intel processor. So for example using a Apple M2 for building it is not going to work. To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk). Make sure to use a recent one, ie v3.20~29 or later, due to Qt 6.5.2 support.
 2. SSH access onto GX device.
 3. Install Qt6 libraries onto the GX device, [instructions here](https://github.com/victronenergy/gui-v2/wiki/Updating-the-firmware-on-the-CerboGX).
 
@@ -23,7 +23,7 @@ $ sudo mkdir venus
 
 # extract the sdk
 $ cd ~ # or wherever you downloaded the sdk .sh
-$ ./venus-dunfell-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v2.80_33.sh
+$ ./venus-dunfell-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v3.20~29.sh
 
 # source the sdk env and build
 $ . /opt/venus/dunfell-arm-cortexa7hf-neon-vfpv4/environment-setup-cortexa7hf-neon-vfpv4-ve-linux-gnueabi
@@ -52,6 +52,7 @@ svc -u /service/gui
 ```
 
 ### Linux ###
+Build using Qt 6.5.2.  You need to build and install QtMqtt into the Qt directory yourself, prior to building gui-v2.  Instructions for building QtMqtt are in a later section.
 ```
 ~/git/victron$ git clone https://github.com/victronenergy/gui-v2.git
 ~/git/victron$ cd gui-v2/
@@ -63,16 +64,17 @@ svc -u /service/gui
 ```
 
 ### Building for WebAssembly ###
-Build for WebAssembly using Qt 6.2.4 which requires the slightly older emscripten sdk version (2.0.14, as per https://doc.qt.io/qt-6.2/wasm.html).
+Build for WebAssembly using Qt 6.5.2 single_threaded which requires the emscripten sdk version 3.1.25 (note that previous Qt 6.2.4 builds required emscription version 2.0.14, as per https://doc.qt.io/qt-6.2/wasm.html).
 ```
 To build:
     - install emscripten SDK as documented in Qt For WebAssembly docs
-    - install Qt 6.2.4 with Qt For WebAssembly support (including QtWebSockets optional module)
-      Note: Qt 6.2.2 suffers from QTBUG-98764 Flickable issue
+    - install Qt 6.5.2 with Qt For WebAssembly single_threaded support (including QtWebSockets optional module)
+      Note: Qt 6.5.2 suffers from QTBUG-116557 which affects hardware keyboard input into settings fields.
     - build and install QtMqtt for Qt for WebAssembly as described below
     - reboot machine
+    - clone gui-v2 (`git clone https://github.com/victronenergy/gui-v2.git`) and initialize its submodule (`cd gui-v2 ; git submodule update --init`)
     - run QtCreator, under Tools->Options->Devices->WebAssembly point QtCreator at your emscripten SDK, restart QtCreator
-    - open gui-v2 project (CMakeLists.txt file) in QtCreator, configure gui-v2 for WebAssembly target, release build
+    - open gui-v2 project (CMakeLists.txt file) in QtCreator, configure gui-v2 for WebAssembly single_threaded target, release build
     -> NOTE: on Mac OS X and Linux, you may have to start QtCreator using a terminal from which you have sourced the emsdk_env.sh!
 
     To deploy:
@@ -110,10 +112,10 @@ Some examples:
 ```
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
-git checkout 6.2.4
+git checkout 6.5.2
 mkdir build && cd build
 CALL "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64
-C:\Development\Qt\6.2.4\msvc2019_64\bin\qt-configure-module.bat ..
+C:\Development\Qt\6.5.2\msvc2019_64\bin\qt-configure-module.bat ..
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 ```
@@ -124,12 +126,12 @@ Note: for debug builds, add `--config Debug` to the last two cmake commands.
 ```
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
-git checkout 6.2.4
+git checkout 6.5.2
 mkdir build && cd build
 CALL "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64
 C:\Development\emscripten\emsdk\emsdk_env.bat
 set PATH=C:\Development\Qt\Tools\CMake_64\bin;%PATH%
-C:\Development\Qt\6.2.4\wasm_32\bin\qt-configure-module.bat ..
+C:\Development\Qt\6.5.2\wasm_singlethread\bin\qt-configure-module.bat ..
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 ```
@@ -138,39 +140,39 @@ Note that the vcvarsall.bat path may differ depending on which version of VS you
 
 #### Qt 6.5.2 and Windows 11 quirks #####
 - Building qtmqtt 6.5.2 for wasm_singlethread on Windows 11 seems to have a couple of quirks.
-- First, need to edit `~/Qt/6.5.2/wasm_singlethread/lib/cmake/Qt6BuildInternals/QtBuildInternalsExtra.cmake1` to ensure that the Qt paths are properly escaped (e.g. `C:\\Development\\Qt\\6.5.2\\wasm_singlethread` instead of `C:\Development\Qt\6.5.2\wasm_singlethread`
+- First, need to edit `~/Qt/6.5.2/wasm_singlethread/lib/cmake/Qt6BuildInternals/QtBuildInternalsExtra.cmake` to ensure that the Qt paths are properly escaped (e.g. `C:\\Development\\Qt\\6.5.2\\wasm_singlethread` instead of `C:\Development\Qt\6.5.2\wasm_singlethread`
 - Second, need to specify an install prefix manually (e.g. `C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --prefix "C:\\Development\\Qt\\6.5.2\\wasm_singlethread" --verbose` for the final step).
 - See https://github.com/victronenergy/gui-v2/issues/441#issuecomment-1681609453 for full instructions of building gui-v2 with Qt 6.5.2 wasm_singlethread
 
 ### Linux / Mac ###
 
-After cloning `qtmqtt.git` as above, and assuming Qt6 installation in `~/Qt6/6.2.4/macos`:
+After cloning `qtmqtt.git` as above, and assuming Qt6 installation in `~/Qt6/6.5.2/macos`:
 
 ```
 cd ~/Qt6/build-qtmqtt
-~/Qt6/6.2.4/macos/bin/qt-cmake /path/to/qtmqtt
+~/Qt6/6.5.2/macos/bin/qt-cmake /path/to/qtmqtt
 cmake --build .
-cmake --install . --prefix ~/Qt6/6.2.4/macos --verbose 
+cmake --install . --prefix ~/Qt6/6.5.2/macos --verbose 
 ```
 ### WebAssembly (on Linux / Mac) ###
 
-When building for WebAssembly, run `source /path/to/emsdk_env.sh` before building to ensure that the emscripten toolchain is found, and use the `qt-cmake` and `--prefix` for the Qt WASM build (e.g. `~/Qt6/6.2.4/wasm_32`) instead of the desktop build.
+When building for WebAssembly, run `source /path/to/emsdk_env.sh` before building to ensure that the emscripten toolchain is found, and use the `qt-cmake` and `--prefix` for the Qt WASM build (e.g. `~/Qt6/6.5.2/wasm_singlethread`) instead of the desktop build.
 
 e.g.:
 
 ```
-# assumes Qt For WebAssembly 6.2.4 is installed under ~/Qt6/6.2.4/wasm_32
+# assumes Qt For WebAssembly 6.5.2 is installed under ~/Qt6/6.5.2/wasm_singlethread
 cd ~/Qt6/
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
-git checkout 6.2.4
+git checkout 6.5.2
 cd ~/Qt6/
 mkdir -p build-qtmqtt
 
 # assumes you have installed emscripten to ~/emscripten/emsdk
 source ~/emcripten/emsdk/emsdk_env.sh
 cd ~/Qt6/build-qtmqtt
-~/Qt6/6.2.4/wasm_32/bin/qt-cmake ~/Qt6/qtmqtt
+~/Qt6/6.5.2/wasm_singlethread/bin/qt-cmake ~/Qt6/qtmqtt
 cmake --build .
-cmake --install . --prefix ~/Qt6/6.2.4/wasm_32 --verbose
+cmake --install . --prefix ~/Qt6/6.5.2/wasm_singlethread --verbose
 ```
