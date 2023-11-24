@@ -32,8 +32,8 @@ $ git checkout -b main origin/main
 $ git submodule update --init
 $ mkdir build
 $ cd build
-$ cmake ../
-$ cmake --build .
+$ cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
+$ cmake --build . --config MinSizeRel
 
 # scp the binary to device and run.
 $ scp bin/venus-gui-v2 root@cerbogx:~/
@@ -59,7 +59,7 @@ Build using Qt 6.5.2.  You need to build and install QtMqtt into the Qt director
 ~/git/victron/gui-v2$ git submodule update --init
 ~/git/victron/gui-v2$ mkdir build
 ~/git/victron/gui-v2$ cd build/
-~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake ../
+~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
 ~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
 
@@ -74,7 +74,7 @@ To build:
     - reboot machine
     - clone gui-v2 (`git clone https://github.com/victronenergy/gui-v2.git`) and initialize its submodule (`cd gui-v2 ; git submodule update --init`)
     - run QtCreator, under Tools->Options->Devices->WebAssembly point QtCreator at your emscripten SDK, restart QtCreator
-    - open gui-v2 project (CMakeLists.txt file) in QtCreator, configure gui-v2 for WebAssembly single_threaded target, release build
+    - open gui-v2 project (CMakeLists.txt file) in QtCreator, configure gui-v2 for WebAssembly single_threaded target, minimum size release build
     -> NOTE: on Mac OS X and Linux, you may have to start QtCreator using a terminal from which you have sourced the emsdk_env.sh!
 
     To deploy:
