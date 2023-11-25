@@ -1,3 +1,5 @@
+This page describes how to simulate various types of Victron installations; to allow development without having all that hardware installed installed and operational.
+
 The simulator is run using the venus-docker project: https://github.com/victronenergy/venus-docker
 
 ## Running the simulator and connecting the app ##
