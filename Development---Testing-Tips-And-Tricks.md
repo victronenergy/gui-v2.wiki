@@ -70,5 +70,25 @@ dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "CGwacs/Dev
 
 `find . -name "*.qml" -exec grep "//%" {} \; | sed -Ez 's/[ ]( )+([/])//g' | sed -e 's/^[ \t]*//' | sort`
 
+### Collecting performance traces from the device ###
 
+Build the application in debug mode using the sdk:
+```
+cmake -DCMAKE_BUILD_TYPE=Debug ../gui-v2/
+cmake --build . --parallel 8
+```
 
+Run the application on device, enabling qmljsdebugger:
+```
+# ./venus-gui-v2 -qmljsdebugger=port:3768,block
+```
+
+Connect to it using qmlprofiler from the host (using qmlprofiler from the sdk)
+```
+$ . /opt/venus/dunfell-arm-cortexa8hf-neon/environment-setup-cortexa8hf-neon-ve-linux-gnueabi
+$ /opt/venus/dunfell-arm-cortexa8hf-neon/sysroots/x86_64-ve-linux/usr/bin/qt6/qmlprofiler -a 192.168.5.96 -p 3768 -verbose -o trace.qtd
+```
+
+Gracefully quit the application on the device by going to Settings/Debug/QuitApplication (note: control-C will prevent flush to socket...).
+
+Load the trace file in QtCreator via Analyze / QML Profiler Options / Load Trace.
