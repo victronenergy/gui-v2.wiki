@@ -92,3 +92,11 @@ $ /opt/venus/dunfell-arm-cortexa8hf-neon/sysroots/x86_64-ve-linux/usr/bin/qt6/qm
 Gracefully quit the application on the device by going to Settings/Debug/QuitApplication (note: control-C will prevent flush to socket...).
 
 Load the trace file in QtCreator via Analyze / QML Profiler Options / Load Trace.
+
+
+### Testing with Mock mode on Desktop ###
+
+The "mock" backend is available on Desktop to test layouts / data inputs / etc.
+Use `--mock` rather than `--mqtt` etc to enable the mock backend.
+Use the left and right arrows to cycle between different system setups.
+The brief, overview, and levels pages have different setups implemented for them. 
