@@ -43,7 +43,11 @@ $ cd ~/gui-v2 # or wherever your code repository is
 ~/gui-v2/build$ scp bin/venus-gui-v2 root@cerbogx:~/
 ~/gui-v2/build$ ssh root@cerbogx
 
-root@einstein:~# ./venus-gui-v2
+Run with:
+root@einstein:~# ./venus-gui-v2 
+or with:
+root@einstein:~# ./venus-gui-v2 --mqtt 127.0.0.1
+for DBus vs MQTT backend, respectively.
 ```
 
 #### Filesystem builds (slightly slower, can edit qml source files directly on the cerbo) ####
