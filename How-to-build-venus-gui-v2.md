@@ -40,7 +40,6 @@ $ cd ~/gui-v2 # or wherever your code repository is
 ```
 #### Bundled builds (best performance, can't edit qml sources on the cerbo) ####
 ```
-~/gui-v2/build$ cmake --build . --config MinSizeRel
 ~/gui-v2/build$ scp bin/venus-gui-v2 root@cerbogx:~/
 ~/gui-v2/build$ ssh root@cerbogx
 
@@ -50,7 +49,7 @@ root@einstein:~# ./venus-gui-v2
 #### Filesystem builds (slightly slower, can edit qml source files directly on the cerbo) ####
 
 ```
-# create an 'install' directory containing the binary, and all of the qml source files to load at runtime
+# the following creates an 'install' directory containing the binary, and all of the qml source files to load at runtime
 ~/gui-v2/build$ cmake --install .
 
 # scp the install directory to device and run.
