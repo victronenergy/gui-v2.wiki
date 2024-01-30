@@ -45,8 +45,7 @@ Run with:
 root@einstein:~/install# ./venus-gui-v2 
 # ./venus-gui-v2
 or with:
-root@einstein:~/install# ./venus-gui-v2 
-# ./venus-gui-v2 --mqtt 127.0.0.1
+root@einstein:~/install# ./venus-gui-v2 --mqtt 127.0.0.1
 for DBus vs MQTT backend, respectively.
 
 # If you like, can also stop the built-in gui app
