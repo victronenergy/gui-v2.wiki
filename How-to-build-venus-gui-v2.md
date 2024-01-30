@@ -28,31 +28,34 @@ $ ./venus-dunfell-x86_64-arm-cortexa7hf-neon-vfpv4-toolchain-qte-v3.20~29.sh
 # source the sdk env and build
 $ . /opt/venus/dunfell-arm-cortexa7hf-neon-vfpv4/environment-setup-cortexa7hf-neon-vfpv4-ve-linux-gnueabi
 $ cd ~/gui-v2 # or wherever your code repository is
-$ git checkout -b main origin/main
-$ git submodule update --init
-$ mkdir build
-$ cd build
-$ cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
-$ cmake --build . --config MinSizeRel
+~/gui-v2$ git checkout -b main origin/main
+~/gui-v2$ git submodule update --init
+~/gui-v2$ mkdir build
+~/gui-v2$ cd build
+~/gui-v2/build$ cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
+~/gui-v2/build$ cmake --build . --config MinSizeRel
 
-# now, you choose whether you want to install a bundled build on your cerbo (best performance, can't edit qml sources) or a file system build (slightly slower, can edit qml sources)
+# now, you choose whether you want to install a bundled build on your cerbo (best performance, can't edit qml sources)
+# or a file system build (slightly slower, can edit qml sources)
 ```
 #### Bundled builds (best performance, can't edit qml sources on the cerbo) ####
 ```
-$ cmake --build . --config MinSizeRel
-$ scp bin/venus-gui-v2 root@cerbogx:~/
-$ ssh root@cerbogx
+~/gui-v2/build$ cmake --build . --config MinSizeRel
+~/gui-v2/build$ scp bin/venus-gui-v2 root@cerbogx:~/
+~/gui-v2/build$ ssh root@cerbogx
+
 root@einstein:~# ./venus-gui-v2
 ```
 
-#### Filesystem builds (slightly slower, directly on the cerbo) ####
+#### Filesystem builds (slightly slower, can edit qml source files directly on the cerbo) ####
 
 ```
-$ cmake --install .
+# create an 'install' directory containing the binary, and all of the qml source files to load at runtime
+~/gui-v2/build$ cmake --install .
 
 # scp the install directory to device and run.
-$ scp -r install root@cerbogx:~/
-$ ssh root@cerbogx
+~/gui-v2/build$ scp -r install root@cerbogx:~/
+~/gui-v2/build$ ssh root@cerbogx
 root@einstein:~# cd install
 
 Run with:
