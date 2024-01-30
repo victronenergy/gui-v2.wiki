@@ -34,6 +34,12 @@ $ mkdir build
 $ cd build
 $ cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
 $ cmake --build . --config MinSizeRel
+```
+#### Bundled builds ####
+
+#### Bundled builds ####
+
+```
 $ cmake --install .
 
 # scp the install directory to device and run.
