@@ -39,6 +39,7 @@ $ cd ~/gui-v2 # or wherever your code repository is
 # or a file system build (slightly slower, can edit qml sources)
 ```
 #### Bundled builds (best performance, can't edit qml sources on the cerbo) ####
+Choose this option if you don't want / need to change qml source code on the device
 ```
 ~/gui-v2/build$ scp bin/venus-gui-v2 root@cerbogx:~/
 ~/gui-v2/build$ ssh root@cerbogx
@@ -51,6 +52,7 @@ for DBus vs MQTT backend, respectively.
 ```
 
 #### Filesystem builds (slightly slower, can edit qml source files directly on the cerbo) ####
+Choose this option if you want to be able to edit qml source files on the cerbo, and restart the app to see the result of your changes
 
 ```
 # the following creates an 'install' directory containing the binary, and all of the qml source files to load at runtime
