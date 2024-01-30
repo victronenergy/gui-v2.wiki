@@ -34,10 +34,18 @@ $ mkdir build
 $ cd build
 $ cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
 $ cmake --build . --config MinSizeRel
-```
-#### Bundled builds ####
 
-#### Bundled builds ####
+# now, you choose whether you want to install a bundled build on your cerbo (best performance, can't edit qml sources) or a file system build (slightly slower, can edit qml sources)
+```
+#### Bundled builds (best performance, can't edit qml sources on the cerbo) ####
+```
+$ cmake --build . --config MinSizeRel
+$ scp bin/venus-gui-v2 root@cerbogx:~/
+$ ssh root@cerbogx
+root@einstein:~# ./venus-gui-v2
+```
+
+#### Filesystem builds (slightly slower, directly on the cerbo) ####
 
 ```
 $ cmake --install .
