@@ -87,6 +87,12 @@ Build using Qt 6.5.2.  You need to build and install QtMqtt into the Qt director
 ~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
 
+During development you may want to disable QML pre-compilation with parameter `-DNO_CACHEGEN=True` to speed up the build times from minutes to seconds:
+
+```
+~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake -DCMAKE_BUILD_TYPE=MinSizeRel -DNO_CACHEGEN=True ../
+```
+
 ### Building for WebAssembly ###
 Build for WebAssembly using Qt 6.5.2 single_threaded which requires the emscripten sdk version 3.1.25 (note that previous Qt 6.2.4 builds required emscription version 2.0.14, as per https://doc.qt.io/qt-6.2/wasm.html).
 ```
