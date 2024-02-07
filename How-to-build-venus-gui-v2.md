@@ -91,6 +91,7 @@ During development you may want to disable QML pre-compilation with parameter `-
 
 ```
 ~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake -DCMAKE_BUILD_TYPE=MinSizeRel -DNO_CACHEGEN=True ../
+~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
 
 ### Building for WebAssembly ###
