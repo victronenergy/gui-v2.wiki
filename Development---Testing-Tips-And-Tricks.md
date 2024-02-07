@@ -17,6 +17,7 @@ Note that in future, there will be a button you can click in the VRM website whi
 You can connect to a CerboGX (or Ekrano) on your local LAN from either a desktop/development build, or a WebAssembly build, by passing an appropriate parameter.
 
 On desktop, the parameter is like: `--mqtt=cerbo.gx.ip.address`
+
 On WebAssembly, the query parameter looks like `?mqtt=ws://cerbo.gx.ip.address:9001`
 
 ### Device demo modes ###
