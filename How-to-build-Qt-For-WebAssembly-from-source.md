@@ -1,4 +1,4 @@
-### FOR SDK CREATION ONLY
+### FOR Qt 6.5.2 / 6.5.3 ONLY (TO FIX THE KEYBOARD)
 
 If you are just building gui-v2 yourself, these instructions are not required.
 These instructions are only required if you are creating an SDK with a patched/modified Qt.
