@@ -1,4 +1,4 @@
-### FOR Qt 6.5.2 / 6.5.3 ONLY (TO FIX THE KEYBOARD)
+### THIS DOC IS ONLY FOR Qt 6.5.2 / 6.5.3 - (TO FIX THE KEYBOARD IN WASM)
 
 This document explains how to patch and build the Qt 6.5.2 or Qt 6.5.3 sources, fixing a bug on the WASM builds related to the keyboard.
 
