@@ -3,7 +3,7 @@
 There are two targets / build types:
 
 1. [Building to run on a GX device](#building-for-gx-device) itself, and displaying on the local display. So Ekrano GX and/or Cerbo with GX Touch 50 and GX Touch 70.
-2. [Building the WebAssembly](##building-for-webassembly) build, which might be hosted on the GX device, but in the end runs in a browser and gets data over MQTT.
+2. [Building the WebAssembly](#building-for-webassembly) build, which might be hosted on the GX device, but in the end runs in a browser and gets data over MQTT.
 
 ### Building for GX Device ###
 
