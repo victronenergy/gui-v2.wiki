@@ -2,8 +2,8 @@
 
 There are two targets / build types:
 
-1. Building to run on a GX device itself, and displaying on the local display. So Ekrano GX and/or Cerbo with GX Touch 50 and GX Touch 70.
-2. Building the WebAssembly build, which might be hosted on the GX device, but in the end runs in a browser and gets data over MQTT.
+1. [Building to run on a GX device](#building-for-gx-device) itself, and displaying on the local display. So Ekrano GX and/or Cerbo with GX Touch 50 and GX Touch 70.
+2. [Building the WebAssembly](##building-for-webassembly) build, which might be hosted on the GX device, but in the end runs in a browser and gets data over MQTT.
 
 ### Building for GX Device ###
 
@@ -94,35 +94,106 @@ During development you may want to disable QML pre-compilation with parameter `-
 ~/git/victron/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
 
-### Building for WebAssembly ###
-Build for WebAssembly using Qt 6.5.2 single_threaded which requires the emscripten sdk version 3.1.25 (note that previous Qt 6.2.4 builds required emscription version 2.0.14, as per https://doc.qt.io/qt-6.2/wasm.html).
-```
-To build:
-    - install emscripten SDK as documented in Qt For WebAssembly docs
-    - install Qt 6.5.2 with Qt For WebAssembly single_threaded support (including QtWebSockets optional module)
-      Note: Qt 6.5.2 suffers from QTBUG-116557 which affects hardware keyboard input into settings fields.
-    - build and install QtMqtt for Qt for WebAssembly as described below
-    - reboot machine
-    - clone gui-v2 (`git clone https://github.com/victronenergy/gui-v2.git`) and initialize its submodule (`cd gui-v2 ; git submodule update --init`)
-    - run QtCreator, under Tools->Options->Devices->WebAssembly point QtCreator at your emscripten SDK, restart QtCreator
-    - open gui-v2 project (CMakeLists.txt file) in QtCreator, configure gui-v2 for WebAssembly single_threaded target, minimum size release build
-    -> NOTE: on Mac OS X and Linux, you may have to start QtCreator using a terminal from which you have sourced the emsdk_env.sh!
+### Building for WebAssembly
 
-    To deploy:
-    - place the following files in a separate directory:
-      qtloader.js
-      qtlogo.svg
-      venus-gui-v2.html
-      venus-gui-v2.js
-      venus-gui-v2.wasm
+First of all note that this build is also done via the Github Action script: [`build-wasm.yml`](https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/build-wasm.yml). 
 
-    To run:
-    - C:\Development\emscripten\emsdk\python\3.9.2-1_64bit\python.exe \
-      C:/Development/emscripten/emsdk/upstream/emscripten/emrun.py \
-        --browser chrome --port 30000 --no_emrun_detect
-        --serve_after_close C:/path/to/deployment/dir/venus-gui-v2.html
-    - Note: any simple web server should suffice, if you don't have emrun.
+Installation instructions are using [aqt](https://aqtinstall.readthedocs.io/en/latest/getting_started.html) for installing Qt. You can of course also install it using the normal Maintenance tool, `aqt` is used because it is more suitable for automated installs. 
+
+#### Setting variables
+Notice that the versions and install directory are set using environment variables. Make sure to source these first before copy/pasting the rest of the instructions:
+
 ```
+export QT_VERSION=6.6.1
+export EMSCRIPTEN=3.1.37
+export OUTPUTDIR=/opt/hostedtoolcache
+```
+
+#### Install Qt for desktop
+```
+aqt install-qt linux desktop ${QT_VERSION} gcc_64 -m qtwebsockets qt5compat qtshadertools --outputdir ${OUTPUTDIR}/Qt
+````
+This install is needed for building QtMQTT later on.
+
+####  Install Qt for webassembly
+```
+aqt install-qt linux desktop ${QT_VERSION} wasm_singlethread -m qtwebsockets qt5compat qtshadertools --outputdir ${OUTPUTDIR}/Qt
+````
+
+####  Install Qt tools
+```
+aqt install-tool linux desktop tools_cmake --outputdir ${OUTPUTDIR}/Qt
+```
+
+####  Patching
+If you've used the Maintenance tool for installation so far, this might not be needed. The aqt install however does miss some needed settings. It lacks some executable bits and has some paths wrong. On the Github Action side, the `qt-fixes.sh` shell script takes
+care of this. _If_ you have used the same `OUTPUTDIR` (`/opt/hostedtoolcache`) _and_ you have `yq` installed, you can run the script: `./.github/patches/qt-fixes.sh` to do these patches for you. Otherwise plese check the script and do these patches manually.
+
+####  Install emscripten
+```
+cd ${OUTPUTDIR}
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
+./emsdk install ${EMSCRIPTEN}
+./emsdk activate ${EMSCRIPTEN}
+```
+
+#### Make and install QtMQTT
+```
+cd ${OUTPUTDIR}
+source "${OUTPUTDIR}/emsdk/emsdk_env.sh"
+git clone https://github.com/qt/qtmqtt.git
+cd qtmqtt
+git checkout $QT_VERSION
+mkdir build-qtmqtt && cd build-qtmqtt
+export PATH=${OUTPUTDIR}/Qt/Tools/CMake/bin:$PATH
+export QTDIR=${OUTPUTDIR}/Qt/$QT_VERSION/wasm_singlethread
+${QTDIR}/bin/qt-configure-module ..
+cmake --build .
+cmake --install . --prefix ${QTDIR} --verbose
+```
+
+#### Build the wasm files
+Now, wherever you are used to putting your git files:
+```
+git clone https://github.com/victronenergy/gui-v2.git
+cd gui-v2
+git submodule update --init
+mkdir build-wasm
+cd build-wasm
+${QTDIR}/bin/qt-cmake -DCMAKE_BUILD_TYPE=MinSizeRel ..
+cmake --build .
+```
+
+Alternative is running QtCreator to do this:
+- Under _Tools->Options->Devices->WebAssembly_ point QtCreator at your emscripten SDK, restart QtCreator
+- open gui-v2 project (CMakeLists.txt file) in QtCreator, configure gui-v2 for WebAssembly single_threaded target, minimum size release build
+
+**NOTE**: on Mac OS X and Linux, you may have to start QtCreator using a terminal from which you have sourced the emsdk_env.sh!
+
+####  Optional patching:  
+The Github Action build now does some (optional) patching. This is needed for changing the logo, default to connect to localhost and making sure that the build also works via VRM downloads.
+
+- deploy: place the following files in a separate directory:
+
+```
+qtloader.js
+qtlogo.svg
+venus-gui-v2.html
+venus-gui-v2.js
+venus-gui-v2.wasm
+```
+
+####  Run and test the webassembly
+```
+C:\Development\emscripten\emsdk\python\3.9.2-1_64bit\python.exe \
+  C:/Development/emscripten/emsdk/upstream/emscripten/emrun.py \
+    --browser chrome --port 30000 --no_emrun_detect
+    --serve_after_close C:/path/to/deployment/dir/venus-gui-v2.html
+```
+Note: any simple web server should suffice, if you don't have emrun.
+
+Also note that the webassembly build will try to connect to the localhost by default. When running the webassembly on a non-GX device, you will need to tell the webassembly to connect to a GX device on your network, by adding `?mqtt=ws://venus.local:9001` to the url.
 
 #### Serving the WebAssembly Application
 
@@ -131,7 +202,7 @@ The WebAssembly application needs to be served by a webserver.
 On desktop, you can serve it with emrun or another local webserver (see the instructions above).
 
 The CerboGX has its own nginx HTTP server, and by default serves the content from `/var/www/venus/gui-beta` to the path `http://<ip_address>/gui-beta/`.
-If you rebuild the WebAssembly application locally and want to test using e.g. Android Chrome or iOS Safari, you may replace the .js/.wasm blobs under `/var/www/venus/gui-beta` and reboot the CerboGX before browsing to `http://<ip_address>/gui-beta/` with your mobile device.
+If you rebuild the WebAssembly application locally and want to test using e.g. Android Chrome or iOS Safari, you may replace the .js/.wasm blobs under `/var/www/venus/gui-beta` and reboot the CerboGX before browsing to `http://<ip_address>/gui-beta/` with your mobile device. Do note that the NginX on the GX devices expects the `.wasm` file to be gzipped. 
 
 ## QtMqtt ##
 
