@@ -98,7 +98,7 @@ During development you may want to disable QML pre-compilation with parameter `-
 
 First of all note that this build is also done via the Github Action script: [`build-wasm.yml`](https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/build-wasm.yml). 
 
-Installation instructions are using [aqt](https://aqtinstall.readthedocs.io/en/latest/getting_started.html) for installing Qt. You can of course also install it using the normal Maintenance tool, `aqt` is used because it is more suitable for automated installs. 
+Installation instructions are using [aqt](https://aqtinstall.readthedocs.io/en/latest/getting_started.html) for installing Qt. Of course it is also possible to install all using the normal Maintenance tool, `aqt` is used because it is more suitable for automated installs. 
 
 #### Setting variables
 Notice that the versions and install directory are set using environment variables. Make sure to source these first before copy/pasting the rest of the instructions:
