@@ -1,5 +1,10 @@
 ### FOR Qt 6.5.2 / 6.5.3 ONLY (TO FIX THE KEYBOARD)
 
+This document explains how to patch and build the Qt 6.5.2 or Qt 6.5.3 sources, fixing a bug on the WASM builds related to the keyboard.
+
+In February 2024 we'll switch to Qt 6.6.something, which already has this fix: this document is then obsolete.
+
+
 If you are just building gui-v2 yourself, these instructions are not required.
 These instructions are only required if you are creating an SDK with a patched/modified Qt.
 
