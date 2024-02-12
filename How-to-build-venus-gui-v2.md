@@ -100,6 +100,25 @@ First of all note that this build is also done via the Github Action script: [`b
 
 Installation instructions are using [aqt](https://aqtinstall.readthedocs.io/en/latest/getting_started.html) for installing Qt. Of course it is also possible to install all using the normal Maintenance tool, `aqt` is used because it is more suitable for automated installs. 
 
+#### Installing dependencies
+
+Starting with a recent Ubuntu linux distribution:
+```
+sudo apt-get install -y  g++ build-essential mesa-common-dev libssl-dev \
+                                wget lsb libgl1-mesa-dev libxkbcommon-x11-0 libpulse-dev p7zip-full \
+                                ninja-build dos2unix
+```
+
+As mentioned `aqt` is needed in order to follow the rest of the instructions:
+```
+pip install aqtinstall
+```
+
+The command `yq` is needed for running the later mentioned `qt-fixes.sh` script:
+```
+sudo snap install yq
+```
+
 #### Setting variables
 Notice that the versions and install directory are set using environment variables. Make sure to source these first before copy/pasting the rest of the instructions:
 
