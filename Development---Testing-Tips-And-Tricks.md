@@ -71,7 +71,7 @@ see: https://github.com/victronenergy/localsettings
 		dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "Devices/cgwacs_1/L2/ServiceType", "default": "pvinverter"}]'
 		dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "Devices/cgwacs_2/L2/ServiceType", "default": "grid"}]'
 
-### How to add a dbus data point ###
+### How to modify a dbus data point ###
 
 How to modify an existing dbus data point:
 
