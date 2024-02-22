@@ -30,11 +30,10 @@ To add a datapoint to a demo, edit /opt/victronenergy/dbus-recorder/demo2_vebus.
 ### How to add a dbus data point ###
 
 see: https://github.com/victronenergy/localsettings
-dbus -y com.victronenergy.settings /Settings/Services/MqttVrm SetValue 0
 
-dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "CGwacs/DeviceIds", "default": "1,2,3,4,5,6"}]'
+		dbus -y com.victronenergy.settings /Settings/Services/MqttVrm SetValue 0
 
-
+		dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "CGwacs/DeviceIds", "default": "1,2,3,4,5,6"}]'
 		dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "CGwacs/DeviceIds", "default": "1,2,3,4,5,6"}]'
 
 		custom name:
@@ -68,11 +67,15 @@ dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "CGwacs/Dev
 		PV inverter on phase 2 Position:
 		dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "Devices/cgwacs_2/Position", "default": "0"}]'
 
-
-
 		/L2/ServiceType
 		dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "Devices/cgwacs_1/L2/ServiceType", "default": "pvinverter"}]'
 		dbus -y com.victronenergy.settings /Settings AddSettings '%[{"path": "Devices/cgwacs_2/L2/ServiceType", "default": "grid"}]'
+
+### How to add a dbus data point ###
+
+How to modify an existing dbus data point:
+
+		dbus-send --system --dest=com.victronenergy.battery.ttyUSB0 --print-reply /CustomName com.victronenergy.BusItem.SetValue variant:string:"new custom name"
 
 ### Searching for duplicate translation strings ###
 
