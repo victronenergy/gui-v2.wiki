@@ -12,6 +12,14 @@ If you wish to connect to the VRM broker using the WebAssembly build, you need t
 
 Note that in future, there will be a button you can click in the VRM website which will launch the application automatically with the required information passed securely to it, and the above process will no longer be required.
 
+### Troubleshooting issues with VRM ###
+
+If you connect to VRM with a WebAssembly build, but it doesn't seem to connect (or it connects but immediately reconnects) there are a few things you should check:
+
+1. First, double check that you have constructed the query parameters correctly
+2. Second, double check that your device has two-way communication with VRM enabled.  i.e. Settings -> VRM Online Portal -> VRM Two Way Communication.
+3. Third, log into VRM web portal in your browser, open your installation, and check that the connection status says "real-time".
+
 ### Connecting to local CerboGX MQTT ###
 
 You can connect to a CerboGX (or Ekrano) on your local LAN from either a desktop/development build, or a WebAssembly build, by passing an appropriate parameter.
@@ -25,7 +33,6 @@ On WebAssembly, the query parameter looks like `?mqtt=ws://cerbo.gx.ip.address:9
 To test some temperature sensors and relay settings: Run /opt/victronenergy/dbus-recorder/startdemo.sh 2 to add a 'Fridge' temperature sensor relay to the relay settings.
 
 To add a datapoint to a demo, edit /opt/victronenergy/dbus-recorder/demo2_vebus.csv
-
 
 ### How to add a dbus data point ###
 
