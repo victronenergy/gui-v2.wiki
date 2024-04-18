@@ -146,7 +146,7 @@ aqt install-tool linux desktop tools_cmake --outputdir ${OUTPUTDIR}/Qt
 
 ####  Patching
 If you've used the Maintenance tool for installation so far, this might not be needed. The aqt install however does miss some needed settings. It lacks some executable bits and has some paths wrong. On the Github Action side, the `qt-fixes.sh` shell script takes
-care of this. _If_ you have used the same `OUTPUTDIR` (`/opt/hostedtoolcache`) _and_ you have `yq` installed, you can run the script: `./.github/patches/qt-fixes.sh` to do these patches for you. Otherwise plese check the script and do these patches manually.
+care of this. _If_ you have used the same `OUTPUTDIR` (`/opt/hostedtoolcache`) _and_ you have `yq` installed, you can run the script: `./.github/patches/qt-fixes.sh` to do these patches for you. Otherwise please check the script and do these patches manually.
 
 ####  Install emscripten
 ```
