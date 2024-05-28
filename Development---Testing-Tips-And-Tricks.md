@@ -20,9 +20,17 @@ If you connect to VRM with a WebAssembly build, but it doesn't seem to connect (
 2. Second, double check that your device has two-way communication with VRM enabled.  i.e. Settings -> VRM Online Portal -> VRM Two Way Communication.
 3. Third, log into VRM web portal in your browser, open your installation, and check that the connection status says "real-time".
 
-### Connecting to local CerboGX MQTT ###
+### Connecting to local CerboGX gui-v2 WASM ###
 
-You can connect to a CerboGX (or Ekrano) on your local LAN from either a desktop/development build, or a WebAssembly build, by passing an appropriate parameter.
+You can point your web browser at `http://cerbo.gx.ip.address/gui-beta/` to load gui-v2 directly from CerboGX.  In the near future, this path will change, once gui-v2 is out of beta.  The CerboGX serves the WebAssembly build of gui-v2 via its nginx webserver.
+
+You should not need to specify any other parameters when connecting in this way, as by default it will connect to the localhost's (i.e. the CerboGX) MQTT server to receive its data.
+
+### Connecting to local CerboGX MQTT Server ###
+
+If you are running a build from a separate host (desktop or WebAssembly), you need to specify which MQTT server it should connect to for data.
+
+You can connect to the MQTT server on a CerboGX (or Ekrano) on your local LAN from either a desktop/development build, or a WebAssembly build, by passing an appropriate parameter.
 
 On desktop, the parameter is like: `--mqtt=cerbo.gx.ip.address`
 
