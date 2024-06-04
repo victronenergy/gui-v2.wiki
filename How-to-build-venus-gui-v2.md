@@ -221,7 +221,32 @@ The WebAssembly application needs to be served by a webserver.
 On desktop, you can serve it with emrun or another local webserver (see the instructions above).
 
 The CerboGX has its own nginx HTTP server, and by default serves the content from `/var/www/venus/gui-beta` to the path `http://<ip_address>/gui-beta/`.
-If you rebuild the WebAssembly application locally and want to test using e.g. Android Chrome or iOS Safari, you may replace the .js/.wasm blobs under `/var/www/venus/gui-beta` and reboot the CerboGX before browsing to `http://<ip_address>/gui-beta/` with your mobile device. Do note that the NginX on the GX devices expects the `.wasm` file to be gzipped. 
+
+If you rebuild the WebAssembly application locally and want to test using e.g. Android Chrome or iOS Safari, you may follow these steps:
+
+- on device, backup the existing files:
+```
+# mount -o remount,rw /
+# cd /var/www/venus/gui-beta/
+# mv qtloader.js qtloader.js.bak
+# mv venus-gui-v2.js venus-gui-v2.js.bak
+# mv venus-gui-v2.wasm.gz venus-gui-v2.wasm.gz.bak
+# mv venus-gui-v2.wasm.sha256 venus-gui-v2.wasm.sha256.bak
+```
+
+- then scp newly built files to the device from your host:
+```
+$ scp qtloader.js venus-gui-v2.js venus-gui-v2.wasm root@cerbo:/var/www/venus/gui-beta/
+```
+Note: do NOT replace index.html on device, as the index.html has a necessary patch to pass appropriate arguments to the wasm application (e.g. MQTT address).
+
+- on device, generate appropriate gz and sha256 sum files:
+```
+# gzip -c venus-gui-v2.wasm > venus-gui-v2.wasm.gz
+# sha256sum venus-gui-v2.wasm > venus-gui-v2.wasm.sha256
+# rm venus-gui-v2.wasm
+```
+Now reboot the CerboGX before browsing to `http://<ip_address>/gui-beta/` with your mobile device.
 
 ## QtMqtt ##
 
