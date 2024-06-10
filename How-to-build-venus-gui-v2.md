@@ -212,7 +212,7 @@ sed -i "s%^var \(createQtAppInstance\)%window.\1%" artifacts/wasm/venus-gui-v2.j
 cp ../gui-v2/.github/patches/Makefile artifacts/wasm/
 cp ../gui-v2/LICENSE.txt artifacts/wasm/
 cd artifacts/wasm
-gzip -c venus-gui-v2.wasm > venus-gui-v2.wasm.gz
+gzip -k -9 venus-gui-v2.wasm
 sha256sum venus-gui-v2.wasm > venus-gui-v2.wasm.sha256
 ```
 
