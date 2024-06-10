@@ -191,7 +191,30 @@ Alternative is running QtCreator to do this:
 **NOTE**: on Mac OS X and Linux, you may have to start QtCreator using a terminal from which you have sourced the emsdk_env.sh!
 
 ####  Optional patching:  
+
 The Github Action build now does some (optional) patching. This is needed for changing the logo, default to connect to localhost and making sure that the build also works via VRM downloads.
+
+The following patch file can be run locally to do the same thing:
+```
+#!/bin/sh
+
+# run this after cd build-wasm directory.
+# artifacts will be under ./artifacts/wasm
+# ready for scp to device.
+
+mkdir -p artifacts/wasm
+cp venus-gui-v2.html venus-gui-v2.js venus-gui-v2.wasm qtloader.js ../gui-v2/images/victronenergy.svg ../gui-v2/.github/patches/index.html.patch artifacts/wasm/
+mv artifacts/wasm/venus-gui-v2.html artifacts/wasm/index.html
+dos2unix artifacts/wasm/index.html artifacts/wasm/index.html.patch
+patch artifacts/wasm/index.html < artifacts/wasm/index.html.patch
+grep -q -E '^var createQtAppInstance' artifacts/wasm/venus-gui-v2.js
+sed -i "s%^var \(createQtAppInstance\)%window.\1%" artifacts/wasm/venus-gui-v2.js
+cp ../gui-v2/.github/patches/Makefile artifacts/wasm/
+cp ../gui-v2/LICENSE.txt artifacts/wasm/
+cd artifacts/wasm
+gzip -c venus-gui-v2.wasm > venus-gui-v2.wasm.gz
+sha256sum venus-gui-v2.wasm > venus-gui-v2.wasm.sha256
+```
 
 - deploy: place the following files in a separate directory:
 
