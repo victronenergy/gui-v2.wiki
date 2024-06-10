@@ -79,7 +79,9 @@ To see output similar to this:
 ![image](https://user-images.githubusercontent.com/1260099/156683179-169914a3-4ab5-4b1f-9c35-580eb0f560af.png)
 
 
-# Non-simulator data emulation
+## Non-simulator data emulation
+
+### Service scripts 
 
 Some things can be tested on the CerboGX via the /opt/victronenergy scripts.
 
@@ -90,3 +92,13 @@ To add a rvc device:
     /opt/victronenergy/dbus-rv-c/dbus-rv-c -c socketcan:can1
 
 Now if you go to Settings > Services, you should see devices appear below the "Console on VE.Direct 1" list item.
+
+### Demo modes
+
+Some demo data has been pre-recorded and can be played back to test the UI.
+You can select a demo mode via Settings -> General -> Demo Modes.
+
+### Mock mode
+
+Instead of using real data, you can use the mock backend (via passing `--mock` argument when launching venus-gui-v2).
+This is mostly useful for desktop (i.e. testing/development) builds.  Pressing left/right arrows cycles through mocked system setups.
