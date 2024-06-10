@@ -15,7 +15,7 @@ Requirements:
 
 1. Your host must have the Venus OS SDK installed. Note that that SDK is only available for hosts (= laptops) running linux, either bare metal or as VM. And requires an intel processor. So for example using a Apple M2 for building it is not going to work. To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk). Make sure to use a recent one, ie v3.20~29 or later, due to Qt 6.5.2 support.
 2. SSH access onto GX device.
-3. Install Qt6 libraries onto the GX device, [instructions here](https://github.com/victronenergy/gui-v2/wiki/Updating-the-firmware-on-the-CerboGX).
+3. A GX device with recent firmware version (e.g. v3.40~21), instructions [here](https://github.com/victronenergy/gui-v2/wiki/Updating-the-firmware-on-the-CerboGX).
 
 The following instructions show how to install the Venus OS SDK to /opt/venus on your host (laptop):
 ```
@@ -157,40 +157,7 @@ ${QTDIR}/bin/qt-cmake -DCMAKE_BUILD_TYPE=MinSizeRel ..
 cmake --build .
 ```
 
-##### Patch and pack the wasm files
-Now the important files need to be preprocessed before they are ready to be scp'd to the device.
-The following script can be used for this purpose:
-```
-#!/bin/sh
-
-# run this after cd build-wasm directory.
-# artifacts will be under ~/gui-v2/build-wasm/artifacts/wasm
-# ready for scp to device.
-
-mkdir -p artifacts/wasm
-cp venus-gui-v2.html venus-gui-v2.js venus-gui-v2.wasm qtloader.js ../images/victronenergy.svg ../.github/patches/index.html.patch artifacts/wasm/
-mv artifacts/wasm/venus-gui-v2.html artifacts/wasm/index.html
-dos2unix artifacts/wasm/index.html artifacts/wasm/index.html.patch
-patch artifacts/wasm/index.html < artifacts/wasm/index.html.patch
-grep -q -E '^var createQtAppInstance' artifacts/wasm/venus-gui-v2.js
-sed -i "s%^var \(createQtAppInstance\)%window.\1%" artifacts/wasm/venus-gui-v2.js
-cp ../.github/patches/Makefile artifacts/wasm/
-cp ../LICENSE.txt artifacts/wasm/
-cd artifacts/wasm
-gzip -k -9 venus-gui-v2.wasm
-sha256sum venus-gui-v2.wasm > venus-gui-v2.wasm.sha256
-```
-
-##### Installing the artifacts to GX device
-After running the patch-and-pack script above, the artifacts can be installed to the device:
-```
-cd ~/gui-v2/build-wasm/artifacts/wasm
-scp LICENSE.txt index.html qtloader.js venus-gui-v2.js venus-gui-v2.wasm.gz venus-gui-v2.wasm.sha256 victronenergy.svg root@cerbogx:/var/www/venus/gui-beta/
-```
-Note: you might need to make the filesystem writable first, via running `# /opt/victronenergy/swupdate-scripts/resize2fs.sh` on device.
-
-Now reboot the GX device, and wait 10 minutes.  VRM should be notified of the change to the gui-v2 version, and upload it into its CDN.
-You may now launch gui-v2 either from your Local LAN (by browsing to `http://cerbogx.ip/gui-beta/`) or from VRM (by clicking the `gui-v2` button).
+The build artifacts then need to be processed as per the "Patch and pack" instructions [below](#patch-and-pack-the-webassembly-files) before they can be [installed to GX device](#installing-the-webassembly-artifacts-to-GX-device).
 
 
 #### Building for WebAssembly on Windows host
@@ -222,7 +189,7 @@ Note:
 
 Once you have installed and built QtMqtt for Qt For WebAssembly, you can build gui-v2 as per normal using QtCreator.
 
-The build artifacts then need to be processed as per the "Patch and pack" instructions for [Building for WebAssembly on Linux hosts](#patch-and-pack-the-wasm-files) before they can be [Installed to GX device](#installing-the-artifacts-to-GX-device).
+The build artifacts then need to be processed as per the "Patch and pack" instructions [below](#patch-and-pack-the-webassembly-files) before they can be [installed to GX device](#installing-the-webassembly-artifacts-to-GX-device).
 
 ##### Testing the WebAssembly build from Host
 The WebAssembly application needs to be served by a webserver.
@@ -277,7 +244,54 @@ $ ~/gui-v2/build$ ~/Qt6/6.6.1/wasm_singlethread/bin/qt-cmake -DCMAKE_BUILD_TYPE=
 $ ~/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
 
-The build artifacts then need to be processed as per the "Patch and pack" instructions for [Building for WebAssembly on Linux hosts](#patch-and-pack-the-wasm-files) before they can be [Installed to GX device](#installing-the-artifacts-to-GX-device).
+The build artifacts then need to be processed as per the "Patch and pack" instructions [below](#patch-and-pack-the-webassembly-files) before they can be [installed to GX device](#installing-the-webassembly-artifacts-to-GX-device).
+
+#### Building for WebAssembly via GitHub Actions
+
+If you do not wish to set up a WebAssembly build environment on your own system, you may instead use GitHub Actions to build gui-v2.
+
+To do this, trigger the GitHub [action](https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/build-wasm.yml) for gui-v2 (this will happen automatically for all branches and tags in the canonical gui-v2 repository) and once it completes it will become visible under the [Actions](https://github.com/victronenergy/gui-v2/actions) list.  You can click on the completed action to see its details, including its Artifacts (which should include a zip file which contains pre-patched and packed artifacts, ready for installation to the GX device).
+
+To repeat: if building gui-v2 for WebAssembly via GitHub Actions, there is no need to perform the "Patch and pack" instructions [below](#patch-and-pack-the-webassembly-files); you should instead proceed directly to the [installation steps](#installing-the-webassembly-artifacts-to-GX-device).
+
+
+#### Patch and pack the WebAssembly files
+
+Unless you use the CI system / GitHub Actions to build for WebAssembly, then regardless of which host you used to build the WebAssembly artifacts the important files need to be preprocessed before they are ready to be scp'd to the device.
+
+The following script can be used for this purpose:
+```
+#!/bin/sh
+
+# run this after cd build-wasm directory.
+# artifacts will be under ~/gui-v2/build-wasm/artifacts/wasm
+# ready for scp to device.
+
+mkdir -p artifacts/wasm
+cp venus-gui-v2.html venus-gui-v2.js venus-gui-v2.wasm qtloader.js ../images/victronenergy.svg ../.github/patches/index.html.patch artifacts/wasm/
+mv artifacts/wasm/venus-gui-v2.html artifacts/wasm/index.html
+dos2unix artifacts/wasm/index.html artifacts/wasm/index.html.patch
+patch artifacts/wasm/index.html < artifacts/wasm/index.html.patch
+grep -q -E '^var createQtAppInstance' artifacts/wasm/venus-gui-v2.js
+sed -i "s%^var \(createQtAppInstance\)%window.\1%" artifacts/wasm/venus-gui-v2.js
+cp ../.github/patches/Makefile artifacts/wasm/
+cp ../LICENSE.txt artifacts/wasm/
+cd artifacts/wasm
+gzip -k -9 venus-gui-v2.wasm
+sha256sum venus-gui-v2.wasm > venus-gui-v2.wasm.sha256
+```
+
+#### Installing the WebAssembly artifacts to GX device
+
+Once the WebAssembly build artifacts are ready, they can be installed to the device:
+```
+cd ~/gui-v2/build-wasm/artifacts/wasm
+scp LICENSE.txt index.html qtloader.js venus-gui-v2.js venus-gui-v2.wasm.gz venus-gui-v2.wasm.sha256 victronenergy.svg root@cerbogx:/var/www/venus/gui-beta/
+```
+Note: you might need to make the filesystem writable first, via running `# /opt/victronenergy/swupdate-scripts/resize2fs.sh` on device.
+
+Now reboot the GX device, and wait 10 minutes.  VRM should be notified of the change to the gui-v2 version, so that it can be launched from VRM.
+You may now launch gui-v2 either from your Local LAN (by browsing to `https://gx.device.ip.address/gui-beta/`) or from VRM (by clicking the `gui-v2` button when logged into the VRM website and viewing the relevant installation).
 
 
 ### Building For Desktop ###
