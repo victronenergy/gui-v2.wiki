@@ -1,1 +1,0 @@
-C:\Development\Qt\MaintenanceTool.exe --mirror "https://ftp.jaist.ac.jp/pub/qtproject"
