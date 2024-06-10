@@ -187,6 +187,7 @@ After running the patch-and-pack script above, the artifacts can be installed to
 cd ~/gui-v2/build-wasm/artifacts/wasm
 scp LICENSE.txt index.html qtloader.js venus-gui-v2.js venus-gui-v2.wasm.gz venus-gui-v2.wasm.sha256 victronenergy.svg root@cerbogx:/var/www/venus/gui-beta/
 ```
+Note: you might need to make the filesystem writable first, via running `# /opt/victronenergy/swupdate-scripts/resize2fs.sh` on device.
 
 Now reboot the GX device, and wait 10 minutes.  VRM should be notified of the change to the gui-v2 version, and upload it into its CDN.
 You may now launch gui-v2 either from your Local LAN (by browsing to `http://cerbogx.ip/gui-beta/`) or from VRM (by clicking the `gui-v2` button).
