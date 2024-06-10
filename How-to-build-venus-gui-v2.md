@@ -13,7 +13,7 @@ This section contains information on how to build gui-v2 as an ARM executable to
 
 Requirements:
 
-1. Your host must have the Venus OS SDK installed. Note that that SDK is only available for hosts (= laptops) running linux, either bare metal or as VM. And requires an intel processor. So for example using a Apple M2 for building it is not going to work. To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk). Make sure to use a recent one, ie v3.20~29 or later, due to Qt 6.5.2 support.
+1. Your host (= laptop) must have the Venus OS SDK installed. Note that that SDK is only available for hosts running linux, either bare metal or as VM. And requires an intel processor. So for example using a Apple M2 for building it is not going to work. To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk). Make sure to use a recent SDK, ie v3.20~29 or later, due to Qt 6.5.2 support.
 2. SSH access onto GX device.
 3. A GX device with recent firmware version (e.g. v3.40~21), instructions [here](https://github.com/victronenergy/gui-v2/wiki/Updating-the-firmware-on-the-CerboGX).
 
