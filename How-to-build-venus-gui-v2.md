@@ -63,7 +63,17 @@ svc -u /service/start-gui
 
 ### Building for WebAssembly ###
 
-This section contains information on how to build gui-v2 as a WASM executable to run within a web browser.
+This section contains information on how to build gui-v2 as a WASM executable to run within a web browser. There are four options:
+
+1. Building for WebAssembly on Linux host
+2. Building for WebAssembly on Windows host
+3. Building for WebAssembly on Mac OS X host
+4. Building for WebAssembly via GitHub Actions (CI)
+
+Finally, this chapter contains two sections explaining how to install it on the GX device as well as on VRM:
+
+1. Patch and pack the WebAssembly files
+2. Installing the WebAssembly artifacts to GX device
 
 #### Building for WebAssembly on Linux host
 
