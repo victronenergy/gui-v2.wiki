@@ -344,9 +344,9 @@ git checkout 6.5.2
 cd ~/Qt6/
 mkdir -p build-qtmqtt
 cd ~/Qt6/build-qtmqtt
-~/Qt6/6.5.2/macos/bin/qt-cmake ~/Qt6/qtmqtt
+~/Qt6/6.5.2/macos/bin/qt-cmake ~/Qt6/qtmqtt # or g++ instead of macos
 cmake --build .
-cmake --install . --prefix ~/Qt6/6.5.2/macos --verbose 
+cmake --install . --prefix ~/Qt6/6.5.2/macos --verbose  # or g++ instead of macos
 ```
 
 Finally, you can build gui-v2 using QtCreator, or via the following steps:
