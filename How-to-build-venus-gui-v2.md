@@ -340,7 +340,7 @@ Second, build and install QtMqtt manually:
 cd ~/Qt6/
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
-git checkout 6.6.1
+git checkout 6.5.2
 cd ~/Qt6/
 mkdir -p build-qtmqtt
 cd ~/Qt6/build-qtmqtt
