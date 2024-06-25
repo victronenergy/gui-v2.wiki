@@ -107,7 +107,7 @@ This is mostly useful for desktop (i.e. testing/development) builds.  Pressing l
 
 On my ubuntu system, running vpn software can cause issues with running simulations. I see the following error:
 `root@d3fd6ec881a8:~# ./start_services.sh `
- `* Starting system message bus dbus                                                                                                                                                                                                                                                                                                                                                                                              [ OK ] `
+ `* Starting system message bus dbus  [ OK ] `
 `mosquitto: unrecognized service`
 
 Once I stopped the vpn software and restarted the docker container, it all worked ok for me
