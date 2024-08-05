@@ -316,6 +316,18 @@ This section contains information on how to build gui-v2 as a desktop executable
 
 This is mostly for development/testing purposes, as desktop builds are not a supported target.  It can be useful for developers as desktop builds still have access to the `--mock` backend, or unsecured MQTT broker backend via `--mqtt gx.device.ip.address` argument.
 
+#### Use the correct Qt version
+
+When building Venus OS, a specific version of Qt is used. At the moment of writing this text, that happens to be 6.6.2. Now and then this changes, and we din’t always update this wiki.
+
+Hence: before going through all instructions below, check if the mentioned versions are outdated.
+
+Easiest and most certain is probably to login to a GX device using ssh, and checking there.
+
+Alternatively, check this file: https://github.com/victronenergy/venus/blob/master/configs/dunfell/repos.conf#L5. Scroll to the right.
+
+Note that Dunfell is also a version, and in the future that will be outdated. So then you’ll need to do more checking and searching.
+
 #### Building for Windows Desktop
 
 First, install Qt 6.5.2 using the Qt Maintenance Tool.
@@ -337,7 +349,9 @@ Finally, you can build gui-v2 using QtCreator.
 
 You can run gui-v2 with the `--mock` argument to test with the mock backend.
 
-#### Building for Linux / Max OS X Desktop
+#### Building for Linux / Mac OS X Desktop
+
+(This is what the Venus OS team members usually use: mac and linux.)
 
 First, install Qt 6.5.2 using the Qt Maintenance Tool.
 Second, build and install QtMqtt manually:
