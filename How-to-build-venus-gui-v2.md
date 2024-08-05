@@ -11,11 +11,13 @@ There are various targets / build types:
 
 This section contains information on how to build gui-v2 as an ARM executable to run on a GX device.
 
+It gets easily outdated, you’ll have to replace references to Venus OS beta versions to the latest available one.
+
 Requirements:
 
-1. Your host (= laptop) must have the Venus OS SDK installed. Note that that SDK is only available for hosts running linux, either bare metal or as VM. And requires an intel processor. So for example using a Apple M2 for building it is not going to work. To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk). Make sure to use a recent SDK, ie v3.20~29 or later, due to Qt 6.5.2 support.
+1. Your host (= laptop) must have the Venus OS SDK installed. Note that that SDK is only available for hosts running linux, either bare metal or as VM. And requires an intel processor. So for example using a Apple M2 for building it is not going to work. To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk). Make sure to use the most recent SDK. This also ensures that the Qt version used for building gui-v2 is the same as the version we use, and the same as on the GX.
 2. SSH access onto GX device.
-3. A GX device with recent firmware version (e.g. v3.40~21), instructions [here](https://github.com/victronenergy/gui-v2/wiki/Updating-the-firmware-on-the-CerboGX).
+3. A GX device with recent firmware version (e.g. v3.50~13), instructions [here](https://github.com/victronenergy/gui-v2/wiki/Updating-the-firmware-on-the-CerboGX).
 
 The following instructions show how to install the Venus OS SDK to /opt/venus on your host (laptop):
 ```
@@ -74,6 +76,10 @@ Finally, this chapter contains two sections explaining how to install it on the 
 
 1. Patch and pack the WebAssembly files
 2. Installing the WebAssembly artifacts to GX device
+
+#### Use the correct Qt and emscriptem versions
+
+Now and then we switch to newer versions of those. And then updating this wiki page is easily forgotten. Hence, before doing all the installing and building of the toolchain, first check what versions we use at the moment by checking the versions used in [our wasm ci workflow](https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/build-wasm.yml).
 
 #### Building for WebAssembly on Linux host
 
