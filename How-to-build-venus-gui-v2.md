@@ -361,3 +361,7 @@ $ ~/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
 
 You can run gui-v2 with the `--mock` argument to test with the mock backend.
+
+For troubleshooting, read these issues of others that went through this before you:
+- https://github.com/victronenergy/gui-v2/issues/492
+- https://github.com/victronenergy/gui-v2/issues/1389
