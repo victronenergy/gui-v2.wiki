@@ -330,7 +330,7 @@ Note that Dunfell is also a version, and in the future that will be outdated. So
 
 #### Building for Windows Desktop
 
-First, install Qt 6.5.2 using the Qt Maintenance Tool.
+First, install Qt ~6.5.2~ using the Qt Maintenance Tool.
 Second, build and install QtMqtt manually:
 
 ```
@@ -353,7 +353,7 @@ You can run gui-v2 with the `--mock` argument to test with the mock backend.
 
 (This is what the Venus OS team members usually use: mac and linux.)
 
-First, install Qt 6.5.2 using the Qt Maintenance Tool.
+First, install Qt ~6.5.2~ using the Qt Maintenance Tool.
 Second, build and install QtMqtt manually:
 
 ```
