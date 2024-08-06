@@ -293,8 +293,6 @@ sed -i "s%^var \(createQtAppInstance\)%window.\1%" artifacts/wasm/venus-gui-v2.j
 cp ../.github/patches/Makefile artifacts/wasm/
 cp ../LICENSE.txt artifacts/wasm/
 cd artifacts/wasm
-gzip -k -9 venus-gui-v2.wasm
-sha256sum venus-gui-v2.wasm > venus-gui-v2.wasm.sha256
 ```
 
 #### Installing the WebAssembly artifacts to GX device
@@ -302,6 +300,7 @@ sha256sum venus-gui-v2.wasm > venus-gui-v2.wasm.sha256
 Once the WebAssembly build artifacts are ready, they can be installed to the device:
 ```
 cd ~/gui-v2/build-wasm/artifacts/wasm
+make
 scp LICENSE.txt index.html qtloader.js venus-gui-v2.js venus-gui-v2.wasm.gz venus-gui-v2.wasm.sha256 victronenergy.svg root@cerbogx:/var/www/venus/gui-beta/
 ```
 Note: you might need to make the filesystem writable first, via running `# /opt/victronenergy/swupdate-scripts/resize2fs.sh` on device.
