@@ -317,28 +317,22 @@ This is mostly for development/testing purposes, as desktop builds are not a sup
 
 #### Use the correct Qt version
 
-When building Venus OS, a specific version of Qt is used. At the moment of writing this text, that happens to be 6.6.2. Now and then this changes, and we din’t always update this wiki.
+When building Venus OS, a specific version of Qt is used (currently Qt 6.6.2, but this can change without this wiki being updated).  Before attempting the instructions below, check if the mentioned versions are outdated (either by: logging into a GX device using SSH and checking `ls /usr/lib | grep Qt6`; OR by checking this file: https://github.com/victronenergy/venus/blob/master/configs/dunfell/repos.conf#L5).
 
-Hence: before going through all instructions below, check if the mentioned versions are outdated.
-
-Easiest and most certain is probably to login to a GX device using ssh, and checking there.
-
-Alternatively, check this file: https://github.com/victronenergy/venus/blob/master/configs/dunfell/repos.conf#L5. Scroll to the right.
-
-Note that Dunfell is also a version, and in the future that will be outdated. So then you’ll need to do more checking and searching.
+Note that Dunfell is also a version (in this case, of OpenEmbedded), and in the future that will updated, so instructions which include a path with Dunfell in it may also be outdated in future.
 
 #### Building for Windows Desktop
 
-First, install Qt ~6.5.2~ using the Qt Maintenance Tool.
+First, install Qt 6.6.2 using the Qt Maintenance Tool, including the Qt Shader Tools and also (from Additional Libraries) Qt WebSockets.
 Second, build and install QtMqtt manually:
 
 ```
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
-git checkout 6.5.2
+git checkout 6.6.2
 mkdir build && cd build
 CALL "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64
-C:\Development\Qt\6.5.2\msvc2019_64\bin\qt-configure-module.bat ..
+C:\Development\Qt\6.6.2\msvc2019_64\bin\qt-configure-module.bat ..
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 ```
@@ -352,20 +346,20 @@ You can run gui-v2 with the `--mock` argument to test with the mock backend.
 
 (This is what the Venus OS team members usually use: mac and linux.)
 
-First, install Qt ~6.5.2~ using the Qt Maintenance Tool.
+First, install Qt 6.6.2 using the Qt Maintenance Tool, including the Qt Shader Tools and also (from Additional Libraries) Qt WebSockets.
 Second, build and install QtMqtt manually:
 
 ```
 cd ~/Qt6/
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
-git checkout 6.5.2
+git checkout 6.6.2
 cd ~/Qt6/
 mkdir -p build-qtmqtt
 cd ~/Qt6/build-qtmqtt
-~/Qt6/6.5.2/macos/bin/qt-cmake ~/Qt6/qtmqtt # or g++ instead of macos
+~/Qt6/6.6.2/macos/bin/qt-cmake ~/Qt6/qtmqtt # or g++ instead of macos
 cmake --build .
-cmake --install . --prefix ~/Qt6/6.5.2/macos --verbose  # or g++ instead of macos
+cmake --install . --prefix ~/Qt6/6.6.2/macos --verbose  # or g++ instead of macos
 ```
 
 Finally, you can build gui-v2 using QtCreator, or via the following steps:
@@ -375,11 +369,13 @@ $ cd gui-v2
 $ ~/gui-v2$ git submodule update --init
 $ ~/gui-v2$ mkdir build
 $ ~/gui-v2$ cd build/
-$ ~/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake -DNO_CACHEGEN=true -DLOAD_QML_FROM_FILESYSTEM=true -DCMAKE_BUILD_TYPE=MinSizeRel ../
-$ ~/gui-v2/build$ /opt/Qt/Tools/CMake/bin/cmake --build .
+$ ~/gui-v2/build$ ~/Qt6/6.6.2/macos/bin/qt-cmake -DNO_CACHEGEN=true -DLOAD_QML_FROM_FILESYSTEM=true -DCMAKE_BUILD_TYPE=MinSizeRel ../
+$ ~/gui-v2/build$ ~/Qt6/6.6.2/macos/bin/qt-cmake --build .
 ```
 
-You can run gui-v2 with the `--mock` argument to test with the mock backend.
+You can run gui-v2 with the `--mock` argument to test with the mock backend.  (On Mac OS X, this is via: `open bin/venus-gui-v2.app --args --mock`.)
+
+On Mac OS X, you may need to manually set the Qt6_DIR environment variable via `export Qt6_DIR=/Users/username/Qt/6.6.3/macos/lib/cmake/Qt6/` if the above instructions do not work (typically: if you are using cmake from ~/Qt/Tools/CMake/bin rather than via the version-specific qt-cmake wrapper).
 
 For troubleshooting, read these issues of others that went through this before you:
 - https://github.com/victronenergy/gui-v2/issues/492
