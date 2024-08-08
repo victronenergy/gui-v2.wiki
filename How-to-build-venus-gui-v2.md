@@ -323,7 +323,7 @@ Note that Dunfell is also a version (in this case, of OpenEmbedded), and in the 
 
 #### Building for Windows Desktop
 
-First, install Qt 6.6.2 using the Qt Maintenance Tool, including the Qt Shader Tools and also (from Additional Libraries) Qt WebSockets.
+First, install Qt 6.6.2 including Qt Shader Tools and also (from Additional Libraries) Qt WebSockets, using the Qt Maintenance Tool.
 Second, build and install QtMqtt manually:
 
 ```
@@ -346,7 +346,7 @@ You can run gui-v2 with the `--mock` argument to test with the mock backend.
 
 (This is what the Venus OS team members usually use: mac and linux.)
 
-First, install Qt 6.6.2 using the Qt Maintenance Tool, including the Qt Shader Tools and also (from Additional Libraries) Qt WebSockets.
+First, install Qt 6.6.2 including Qt Shader Tools and also (from Additional Libraries) Qt WebSockets, using the Qt Maintenance Tool.
 Second, build and install QtMqtt manually:
 
 ```
