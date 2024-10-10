@@ -370,7 +370,7 @@ $ ~/gui-v2$ git submodule update --init
 $ ~/gui-v2$ mkdir build
 $ ~/gui-v2$ cd build/
 $ ~/gui-v2/build$ ~/Qt6/6.6.2/macos/bin/qt-cmake -DNO_CACHEGEN=true -DLOAD_QML_FROM_FILESYSTEM=true -DCMAKE_BUILD_TYPE=MinSizeRel ../
-$ ~/gui-v2/build$ ~/Qt6/6.6.2/macos/bin/qt-cmake --build .
+$ ~/gui-v2/build$ cmake --build .
 ```
 
 You can run gui-v2 with the `--mock` argument to test with the mock backend.  (On Mac OS X, this is via: `open bin/venus-gui-v2.app --args --mock`.)
