@@ -39,7 +39,7 @@ $ cd ~/gui-v2 # or wherever your code repository is
 ~/gui-v2$ git submodule update --init
 ~/gui-v2$ mkdir build
 ~/gui-v2$ cd build
-~/gui-v2/build$ cmake -DNO_CACHEGEN=true -DLOAD_QML_FROM_FILESYSTEM=true -DCMAKE_BUILD_TYPE=MinSizeRel ../
+~/gui-v2/build$ cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
 ~/gui-v2/build$ cmake --build . --config MinSizeRel
 ```
 
