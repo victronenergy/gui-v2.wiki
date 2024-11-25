@@ -369,7 +369,7 @@ $ cd gui-v2
 $ ~/gui-v2$ git submodule update --init
 $ ~/gui-v2$ mkdir build
 $ ~/gui-v2$ cd build/
-$ ~/gui-v2/build$ ~/Qt6/6.6.2/macos/bin/qt-cmake -DNO_CACHEGEN=true -DLOAD_QML_FROM_FILESYSTEM=true -DCMAKE_BUILD_TYPE=MinSizeRel ../
+$ ~/gui-v2/build$ ~/Qt6/6.6.2/macos/bin/qt-cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
 $ ~/gui-v2/build$ cmake --build .
 ```
 
