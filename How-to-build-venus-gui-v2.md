@@ -8,8 +8,11 @@ There are various targets / build types:
 
 ### Use the correct Qt and emscriptem version
 
-* ARM build: https://github.com/victronenergy/venus/blob/master/configs/dunfell/repos.conf#L5 (make sure to here that Dunfell is still used)
-* WASM build: ??? Dirk-Jan.
+* ARM build: https://github.com/victronenergy/venus/blob/master/configs/dunfell/repos.conf#L5. Normally there is no need to install this yourself, when installing the Venus OS SDK you'll automatically get the right Qt version.
+* WASM build: https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/build-wasm.yml#L10
+* Unit tests: https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/run-unit-tests.yml#L11
+
+Note that the rest of below text refers to Qt and Emscriptem versions as well, above locations in the code and build scripts are leading.
 
 ### Building for GX Device ###
 
