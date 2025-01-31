@@ -8,7 +8,7 @@ There are various targets / build types:
 
 ### Use the correct Qt and emscriptem version
 
-* ARM build: https://github.com/victronenergy/venus/blob/master/configs/dunfell/repos.conf#L5. Normally there is no need to install this yourself, when installing the Venus OS SDK you'll automatically get the right Qt version.
+* ARM build: https://github.com/victronenergy/venus/blob/master/configs/dunfell/repos.conf#L5. Normally there is no need to install this yourself, when installing the Venus OS SDK you'll automatically get the right Qt version. Note that "Dunfell" is also a version, and to see if that is still being used, see [here](https://github.com/victronenergy/venus/blob/master/.gitlab-ci.yml#L19) in the main Venus OS build script.
 * WASM build: https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/build-wasm.yml#L10
 * Unit tests: https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/run-unit-tests.yml#L11
 
