@@ -6,6 +6,10 @@ There are various targets / build types:
 2. [Building the WebAssembly](#building-for-webassembly), which is hosted on the GX device or the VRM server, but in the end runs in a browser and gets data over MQTT.
 3. [Building for desktop](#building-for-desktop), for development/testing purposes, it can get data over MQTT connection to a broker running on a GX device on the local LAN, or it can use a data simulator or mock mode.
 
+### Use the correct Qt and emscriptem version
+
+* ARM build: https://github.com/victronenergy/venus/blob/master/configs/dunfell/repos.conf#L5 (make sure to here that Dunfell is still used)
+* WASM build: ??? Dirk-Jan.
 
 ### Building for GX Device ###
 
