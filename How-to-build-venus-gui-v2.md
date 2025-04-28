@@ -69,11 +69,29 @@ After opening an Ubuntu shell and navigating to the `gui-v2` folder, install the
 
 1. Run the following command in the `gui-v2` directory:
 
+    **Build only**
+
     ```bash
     ./scripts/build-gx.sh
     ```
 
-    This creates a `build-gx` folder in the project root containing all necessary files for the GX device.
+    **Build and automatically upload to one or more GX devices**
+
+    It is possible to automatically upload the necessary files to one or more GX devices after building by using the `-H` or `--host` parameter. This parameter should be followed by a comma-separated list of hostnames and/or IP addresses. If you use this option, you can skip the manual deployment step (step 2).
+
+    When this option is used, the script performs the following steps:
+
+    - SSH Key Check: The script checks if an SSH key is already present on your system. If no SSH key is found, it will generate a new one.
+
+    - SSH Connection Test: The script attempts to connect to the GX device using the SSH key. If the connection fails, it will upload the SSH key to the GX device. During this step, you will need to enter the [root password](https://www.victronenergy.com/live/ccgx:root_access#root_access) of the GX device once.
+
+    This process ensures that the necessary files are uploaded to the GX device automatically and securely, simplifying the deployment process.
+
+    ```bash
+    ./scripts/build-gx.sh -H <hostname-or-ip-of-gx-devices-separated-by-comma>
+    ```
+
+    This creates a `build-gx` folder in the project root which contains all build files and a `build-gx_files_to_copy` folder containing all necessary files for the GX device.
 
 2. Deploy the files to the GX device:
 
@@ -103,11 +121,29 @@ After opening an Ubuntu shell and navigating to the `gui-v2` folder, install the
 
 1. Run the following command in the `gui-v2` directory:
 
+    **Build only**
+
     ```bash
     ./scripts/build-wasm.sh
     ```
 
-    This creates a `build-wasm` folder in the project root containing all necessary files for the GX device.
+    **Build and automatically upload to one or more GX devices**
+
+    It is possible to automatically upload the necessary files to one or more GX devices after building by using the `-H` or `--host` parameter. This parameter should be followed by a comma-separated list of hostnames and/or IP addresses. If you use this option, you can skip the manual deployment step (step 2 & step 3).
+
+    When this option is used, the script performs the following steps:
+
+    - SSH Key Check: The script checks if an SSH key is already present on your system. If no SSH key is found, it will generate a new one.
+
+    - SSH Connection Test: The script attempts to connect to the GX device using the SSH key. If the connection fails, it will upload the SSH key to the GX device. During this step, you will need to enter the [root password](https://www.victronenergy.com/live/ccgx:root_access#root_access) of the GX device once.
+
+    This process ensures that the necessary files are uploaded to the GX device automatically and securely, simplifying the deployment process.
+
+    ```bash
+    ./scripts/build-wasm.sh -H <hostname-or-ip-of-gx-devices-separated-by-comma>
+    ```
+
+    This creates a `build-wasm` folder in the project root which contains all build files and a `build-wasm_files_to_copy` folder containing all necessary files for the GX device.
 
 2. Deploy the files to the GX device:
 
@@ -439,6 +475,7 @@ The following script can be used for this purpose:
 
 mkdir -p artifacts/wasm
 cp venus-gui-v2.html venus-gui-v2.js venus-gui-v2.wasm qtloader.js ../images/victronenergy.svg ../.github/patches/index.html.patch artifacts/wasm/
+cp -r ../wasm/icons artifacts/wasm/
 mv artifacts/wasm/venus-gui-v2.html artifacts/wasm/index.html
 dos2unix artifacts/wasm/index.html artifacts/wasm/index.html.patch
 patch artifacts/wasm/index.html < artifacts/wasm/index.html.patch
