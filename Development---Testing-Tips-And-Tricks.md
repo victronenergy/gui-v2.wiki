@@ -98,10 +98,18 @@ How to modify an existing dbus data point:
 
 ### Collecting performance traces from the device ###
 
-Build the application in debug mode using the sdk:
+First, make sure that the device has the necessary qmltooling plugins installed under `/usr/lib/plugins/qmltooling`.
+If it does not, you will need to copy the ones from the SDK into that location on device, e.g.:
 ```
-cmake -DCMAKE_BUILD_TYPE=Debug ../gui-v2/
-cmake --build . --parallel 8
+scp /opt/venus/scarthgap-arm-cortexa8hf-neon/sysroots/cortexa8hf-neon-ve-linux-gnueabi/usr/lib/plugins/qmltooling/* root@cerbogx:/usr/lib/plugins/qmltooling/
+```
+
+Then, build the application in debug mode using the SDK:
+```
+$ . /opt/venus/scarthgap-arm-cortexa8hf-neon/environment-setup-cortexa8hf-neon-ve-linux-gnueabi
+$ mkdir gui-v2_build && cd gui-v2_build
+$ cmake -DCMAKE_BUILD_TYPE=Debug ../gui-v2/
+$ cmake --build . --parallel 8
 ```
 
 Run the application on device, enabling qmljsdebugger:
@@ -111,8 +119,8 @@ Run the application on device, enabling qmljsdebugger:
 
 Connect to it using qmlprofiler from the host (using qmlprofiler from the sdk)
 ```
-$ . /opt/venus/dunfell-arm-cortexa8hf-neon/environment-setup-cortexa8hf-neon-ve-linux-gnueabi
-$ /opt/venus/dunfell-arm-cortexa8hf-neon/sysroots/x86_64-ve-linux/usr/bin/qt6/qmlprofiler -a 192.168.5.96 -p 3768 -verbose -o trace.qtd
+$ . /opt/venus/scarthgap-arm-cortexa8hf-neon/environment-setup-cortexa8hf-neon-ve-linux-gnueabi
+$ /opt/venus/scarthgap-arm-cortexa8hf-neon/sysroots/x86_64-ve-linux/usr/bin/qt6/qmlprofiler -a 192.168.5.96 -p 3768 -verbose -o trace.qtd
 ```
 
 Gracefully quit the application on the device by going to Settings/Debug/QuitApplication (note: control-C will prevent flush to socket...).
