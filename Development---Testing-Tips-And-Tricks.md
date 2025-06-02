@@ -107,14 +107,23 @@ scp /opt/venus/scarthgap-arm-cortexa8hf-neon/sysroots/cortexa8hf-neon-ve-linux-g
 Then, build the application in debug mode using the SDK:
 ```
 $ . /opt/venus/scarthgap-arm-cortexa8hf-neon/environment-setup-cortexa8hf-neon-ve-linux-gnueabi
-$ mkdir gui-v2_build && cd gui-v2_build
+$ mkdir gui-v2_install && mkdir gui-v2_build && cd gui-v2_build
 $ cmake -DCMAKE_BUILD_TYPE=Debug ../gui-v2/
 $ cmake --build . --parallel 8
+$ cmake --install . --prefix ../gui-v2_install/
+```
+
+Install the application to the device (you may have to stop the start-gui service and kill venus-gui-v2 on device first):
+```
+$ cd ../gui-v2_install/bin/
+$ tar -czf gui-v2_install.tar.gz *
+$ scp gui-v2_install.tar.gz root@cerbogx:/opt/victronenergy/gui-v2
+(cerbogx) # cd /opt/victronenergy/gui-v2 && tar -xzf gui-v2_install.tar.gz
 ```
 
 Run the application on device, enabling qmljsdebugger:
 ```
-# ./venus-gui-v2 -qmljsdebugger=port:3768,block
+(cerbogx) # /opt/victronenergy/gui-v2/venus-gui-v2 -qmljsdebugger=port:3768,block
 ```
 
 Connect to it using qmlprofiler from the host (using qmlprofiler from the sdk)
@@ -132,5 +141,5 @@ Load the trace file in QtCreator via Analyze / QML Profiler Options / Load Trace
 
 The "mock" backend is available on Desktop to test layouts / data inputs / etc.
 Use `--mock` rather than `--mqtt` etc to enable the mock backend.
-Use the left and right arrows to cycle between different system setups.
+Use the comma and full-stop keys to cycle between different system setups.
 The brief, overview, and levels pages have different setups implemented for them. 
