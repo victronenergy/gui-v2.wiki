@@ -153,10 +153,10 @@ After opening an Ubuntu shell and navigating to the `gui-v2` folder, install the
         ```
     - Copy the files to `/var/www/venus/gui-v2` on the GX device, overwriting the existing files.
 
-3. To see the changes via the VRM portal Remote Console, restart the `localsettings` service:
+3. To see the changes via the VRM portal Remote Console, restart the `vrmlogger` service:
 
     ```bash
-    svc -t /service/localsettings
+    svc -t /service/vrmlogger
     ```
 
     Alternatively, reboot the GX device.
@@ -398,7 +398,7 @@ The build artifacts then need to be processed as per the "Patch and pack" instru
 
 The WebAssembly application needs to be served by a webserver.
 
-The CerboGX has its own nginx HTTP server, and by default serves the content from `/var/www/venus/gui-beta` to the path `http://<ip_address>/gui-beta/`, which is why we [install WebAssembly artifacts to GX device](#installing-the-artifacts-to-GX-device).
+The CerboGX has its own nginx HTTP server, and by default serves the content from `/var/www/venus/gui-v2` to the path `http://<ip_address>/gui-v2/`, which is why we [install WebAssembly artifacts to GX device](#installing-the-artifacts-to-GX-device).
 
 However, on desktop, you can serve it with emrun or another local webserver:
 
@@ -493,13 +493,13 @@ Once the WebAssembly build artifacts are ready, they can be installed to the dev
 ```sh
 cd ~/gui-v2/build-wasm/artifacts/wasm
 make
-scp LICENSE.txt index.html qtloader.js venus-gui-v2.js venus-gui-v2.wasm.gz venus-gui-v2.wasm.sha256 victronenergy.svg root@cerbogx:/var/www/venus/gui-beta/
+scp LICENSE.txt index.html qtloader.js venus-gui-v2.js venus-gui-v2.wasm.gz venus-gui-v2.wasm.sha256 victronenergy.svg root@cerbogx:/var/www/venus/gui-v2/
 ```
 
 Note: you might need to make the filesystem writable first, via running `# /opt/victronenergy/swupdate-scripts/resize2fs.sh` on device.
 
 Now reboot the GX device, and wait 10 minutes. VRM should be notified of the change to the gui-v2 version, so that it can be launched from VRM.
-You may now launch gui-v2 either from your Local LAN (by browsing to `https://gx.device.ip.address/gui-beta/`) or from VRM (by clicking the `gui-v2` button when logged into the VRM website and viewing the relevant installation).
+You may now launch gui-v2 either from your Local LAN (by browsing to `https://gx.device.ip.address/gui-v2/`) or from VRM (by clicking the `gui-v2` button when logged into the VRM website and viewing the relevant installation).
 
 ### Building to run on desktop
 
