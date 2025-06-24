@@ -137,6 +137,35 @@ Gracefully quit the application on the device by going to Settings/Debug/QuitApp
 Load the trace file in QtCreator via Analyze / QML Profiler Options / Load Trace.
 
 
+### Debugging with GDB on device ###
+
+On device: install gdbserver via opkg, then run:
+```
+gdbserver *:2345 /opt/victronenergy/gui-v2/venus-gui-v2
+```
+
+On host: install gdb-multiarch, then run:
+```
+gdb-multiarch
+```
+
+At the gdb prompt, you can now connect to the remote gdbserver running on the device:
+```
+(gdb) target remote cerbogx-ip-address:2345
+```
+
+At this point, you may set breakpoints, and then when ready, do:
+```
+(gdb) continue
+```
+
+Since there are multiple threads, it can be a good idea to get backtrace from all threads if the application seems to hang:
+```
+(gdb) control-C
+(gdb) t a a bt
+```
+
+
 ### Testing with Mock mode on Desktop ###
 
 The "mock" backend is available on Desktop to test layouts / data inputs / etc.
