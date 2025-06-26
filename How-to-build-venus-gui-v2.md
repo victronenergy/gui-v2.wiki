@@ -470,20 +470,19 @@ The following script can be used for this purpose:
 #!/bin/sh
 
 # run this after cd build-wasm directory.
-# artifacts will be under ~/gui-v2/build-wasm/artifacts/wasm
+# artifacts will be under ./artifacts/wasm
 # ready for scp to device.
 
 mkdir -p artifacts/wasm
-cp venus-gui-v2.html venus-gui-v2.js venus-gui-v2.wasm qtloader.js ../images/victronenergy.svg ../.github/patches/index.html.patch artifacts/wasm/
-cp -r ../wasm/icons artifacts/wasm/
+cp venus-gui-v2.html venus-gui-v2.js venus-gui-v2.wasm qtloader.js victronenergy.svg victronenergy-light.svg mockup.svg artifacts/wasm/
 mv artifacts/wasm/venus-gui-v2.html artifacts/wasm/index.html
-dos2unix artifacts/wasm/index.html artifacts/wasm/index.html.patch
-patch artifacts/wasm/index.html < artifacts/wasm/index.html.patch
 grep -q -E '^var createQtAppInstance' artifacts/wasm/venus-gui-v2.js
 sed -i "s%^var \(createQtAppInstance\)%window.\1%" artifacts/wasm/venus-gui-v2.js
-cp ../.github/patches/Makefile artifacts/wasm/
-cp ../LICENSE.txt artifacts/wasm/
-cd artifacts/wasm
+cp ../gui-v2/.github/patches/Makefile artifacts/wasm/
+cp ../gui-v2/LICENSE.txt artifacts/wasm/
+cd artifacts/wasm/
+gzip -k -9 venus-gui-v2.wasm
+sha256sum venus-gui-v2.wasm > venus-gui-v2.wasm.sha256
 ```
 
 #### Installing the WebAssembly artifacts to GX device
