@@ -251,7 +251,7 @@ Finally, this chapter contains two sections explaining how to install it on the 
 1. Patch and pack the WebAssembly files
 2. Installing the WebAssembly artifacts to GX device
 
-Note that the WASM blob will either be served directly by the CerboGX on local LAN, or by VRM over the internet.  In the latter case, some specific semantics apply (for internal developers, see: https://github.com/victronenergy/venus-private/wiki/WASM-and-VRM) but should be seamless for clients.
+Note that the WASM blob will either be served directly by the CerboGX on local LAN, or by VRM over the internet.  In the latter case, some specific semantics apply (for internal developers, see: https://github.com/victronenergy/venus-private/wiki/gui-v2-WASM-and-VRM) but should be seamless for clients.
 
 #### Use the correct Qt and emscriptem versions
 
