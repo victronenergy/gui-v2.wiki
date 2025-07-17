@@ -20,7 +20,8 @@ The patch version number is incremented periodically (via a new tag), and this n
 
 When a Venus OS series is close to leaving beta stage (i.e. close to becoming a final release candidate for public consumption) two things generally happen:
 1) the number of individual commits per release should get smaller, possibly only one or two
-2) the frequency of tagging / new patch version may increase, as we fix and release important bugs on a daily basis as required
+2) the frequency of tagging / new patch version may increase, as we fix and release important gui-v2 bugs on a daily basis as required
+3) the frequency of tagging / new patch version may decrease, if we have fixed all gui-v2 specific bugs which block the release; because no new features or other risky changes should ever be merged close to a release (i.e. stabilisation period).
 
 ## Branching ##
 
