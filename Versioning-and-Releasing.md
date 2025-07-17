@@ -1,12 +1,12 @@
-** Versioning **
+## Versioning ##
 
 Each version of gui-v2 is defined by a git tag, and consists of three parts: major, minor, and patch.  For example: v1.2.3 has a major version of 1, a minor version of 2, and a patch version of 3.  Every git tag should be associated with a "Bump version" commit sha1, and such commits should ONLY contain a single change (i.e., updating the version in the CMakeLists.txt to the next appropriate version number).
 
-*** Major version ***
+### Major version ###
 
 Major version changes only occur in very special circumstances; none are currently planned.  The current major version of gui-v2 is `1`.
 
-*** Minor version ***
+### Minor version ###
 
 The minor version number relates to the version series of Venus OS which includes that minor version series of gui-v2.  As such, the minor version of gui-v2 changes each time a Venus OS version update occurs.
 
@@ -22,7 +22,7 @@ When a Venus OS series is close to leaving beta stage (i.e. close to becoming a 
 1) the number of individual commits per release should get smaller, possibly only one or two
 2) the frequency of tagging / new patch version may increase, as we fix and release important bugs on a daily basis as required
 
-** Branching **
+## Branching ##
 
 The `main` branch of the gui-v2 repository contains the content which is aimed for inclusion in the NEXT Venus OS series release.
 That is: while Venus OS v3.70 has not yet been released, `main` contains content aimed at Venus OS v3.70.
@@ -31,7 +31,7 @@ Once that specific version (e.g., v3.70) of Venus OS has been released, we creat
 
 Changes which are wanted also for updated releases of the the older Venus OS series (e.g. v3.7x) should be cherry-picked from `main` into the series-specific branch (e.g. `v3.70`) using `git cherry-pick -x SHA1`, and then subsequently the patch version in that branch should be bumped, and a new patch version tag should be created, to create a build for inclusion in the next update release of that (older) series of Venus OS.  That tag version specifies a "backport release" (as it is a version for a "previous" version of Venus OS other than the one which is targeted by `main` branch).
 
-** Releasing **
+## Releasing ##
 
 Every new tag specifies a "release" of gui-v2, which may or may not be included in a "release" of Venus OS.
 
@@ -51,7 +51,7 @@ For example, let's say we just tagged version vX.Y.Z in `main` branch, where the
 
 The Venus OS maintainer may then pull that updated gui-v2 version into a build for the next release of the current version of Venus OS.
 
-*** Backport releasing ***
+### Backport releasing ###
 
 If a given release of gui-v2 is a "backport release" (i.e. created from a series specific branch like `v3.60` instead of `main`, and aimed at a previous series of Venus OS e.g. v3.60), then you need to add a specific flag to the entry associated with the gui-v2 release.
 
@@ -62,7 +62,7 @@ For example:
     * Fix critical bug in Component C
 ```
 
-** Examples **
+## Examples ##
 
 Imagine that the `main` branch is currently targeted at Venus OS v3.70 and so the most recent tag in main is `v1.2.x`.  Developer A creates a new code change which fixes a bug.  Their commit message links to the issue number properly.  They create a PR which is targeted to `main` branch.  PR is reviewed, tested, and approved for merge.  Developer A should rebase-merge their change into `main` branch via the github UI.
 
