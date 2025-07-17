@@ -14,7 +14,7 @@ For example: v1.0.x of gui-v2 was targeted at Venus OS v3.5x series, v1.1.x of g
 
 gui-v2's minor version numbers relate specifically and only to the version of Venus OS which will include gui-v2, and are not related to other factors (binary compatibility, library dependency versions, etc).
 
-*** Patch version
+### Patch version ###
 
 The patch version number is incremented periodically (via a new tag), and this new "build" of gui-v2 will be made available for inclusion in a candidate (possibly beta candidate) release of Venus OS.  Two consecutive patch versions of gui-v2 usually include a smallish amount of individual changes / commits (although the maximum allowable amount isn't defined in our process).  We generally aim to tag a new version (and thus make a new build available for inclusion in a Venus OS release) approximately once per week, normally.
 
