@@ -7,7 +7,7 @@ When opening a WASM build it is possible to tell it where to connect to wrt MQTT
     2. Click on the installation you wish to connect to, then click on Device List in the left-hand side, then click the Gateway device
     3. Use that in the first query parameter: `?id=[vrm portal id here]`
 4. Construct a percent-encoded VRM username by replacing the `@` symbol with `%40` e.g. if your email address is `somebody@example.com` then the VRM username will be `somebody%40example.com`
-5. Construct a percent-encoded VRM password by percent-encoding any characters in your VRM password which require it
+5. Construct a percent-encoded VRM password by percent-encoding any characters in your VRM password which require it. This tool can help you with that: https://www.urlencoder.org
 6. Open notepad and construct a query string which looks like: `?id=vrm_portal_id&user=vrm_username&pass=vrm_password` where the `vrm_portal_id` was ascertained in step 3, the `vrm_username` was ascertained in step 4, and the `vrm_password` was ascertained in step 5.
 7. Run the gui-v2 webassembly application in your browser (e.g. served by emrun or other webserver) and then paste in the query string you have constructed at the end, for example: `[your url here]?id=abcdef123456&user=somebody%40example.com&pass=yourpassword`.  Press enter to reload the application with those parameters.
 
