@@ -5,7 +5,7 @@ When opening a WASM build it is possible to tell it where to connect to wrt MQTT
 1. Find the VRM Portal ID
     1. Login to https://vrm.victronenergy.com/ in your web browser
     2. Click on the installation you wish to connect to, then click on Device List in the left-hand side, then click the Gateway device
-    3. Copy the value shown for "VRM portal ID" and save it in notepad
+    3. Use that in the first query parameter: `?id=[vrm portal id here]`
 4. Construct a percent-encoded VRM username by prefixing your login email address with "vrmlogin_live_" and replacing the @ symbol with %40 e.g. if your email address is `somebody@example.com` then the VRM username will be `vrmlogin_live_somebody%40example.com`
 5. Construct a percent-encoded VRM password by percent-encoding any characters in your VRM password which require it
 6. Open notepad and construct a query string which looks like: `?id=vrm_portal_id&user=vrm_username&pass=vrm_password&shard=vrm` where the `vrm_portal_id` was ascertained in step 3, the `vrm_username` was ascertained in step 4, and the `vrm_password` was ascertained in step 5.
