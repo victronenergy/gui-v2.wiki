@@ -13,7 +13,7 @@ When opening a WASM build it is possible to tell it where to connect to wrt MQTT
 
 Note that in future, there will be a button you can click in the VRM website which will launch the application automatically with the required information passed securely to it, and the above process will no longer be required.
 
-Full details on how authentication against the VRM MQTT cloud farm works is [here](https://github.com/victronenergy/dbus-flashmq?tab=readme-ov-file#connecting-to-the-vrm-mqtt-servers).
+Full details on how to authenticate to the VRM MQTT cloud farm are [here](https://github.com/victronenergy/dbus-flashmq?tab=readme-ov-file#connecting-to-the-vrm-mqtt-servers).
 
 ### Troubleshooting issues with VRM ###
 
