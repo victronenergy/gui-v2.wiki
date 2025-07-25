@@ -13,6 +13,8 @@ When opening a WASM build it is possible to tell it where to connect to wrt MQTT
 
 Note that in future, there will be a button you can click in the VRM website which will launch the application automatically with the required information passed securely to it, and the above process will no longer be required.
 
+Full details on how authentication against the VRM MQTT cloud farm works is [here](https://github.com/victronenergy/dbus-flashmq?tab=readme-ov-file#connecting-to-the-vrm-mqtt-servers).
+
 ### Troubleshooting issues with VRM ###
 
 If you connect to VRM with a WebAssembly build, but it doesn't seem to connect (or it connects but immediately reconnects) there are a few things you should check:
