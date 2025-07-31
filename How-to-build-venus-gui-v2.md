@@ -1,31 +1,51 @@
-## Use the correct Qt and emscriptem version
-
--   ARM build: See https://github.com/victronenergy/venus/blob/master/configs/scarthgap/repos.conf#L3
-
-    Normally there is no need to install this yourself. When installing the Venus OS SDK you will automatically get the right Qt version. Note that `scarthgap` is also a version, and to see if that is still being used, see [here](https://github.com/victronenergy/venus/blob/master/.gitlab-ci.yml#L19) in the main Venus OS build script.
-
--   WASM build & unit test: See https://github.com/victronenergy/gui-v2/blob/main/scripts/.env
-
-Note that the rest of below text refers to Qt and Emscriptem versions as well, above locations in the code and build scripts are leading.
-
-If you use the `*-install-requirements.sh` scripts from the [`scripts` folder](https://github.com/victronenergy/gui-v2/tree/main/scripts) then the correct versions are installed automatically.
-
 ## Build types
 
 There are various build types:
 
 | **Build Type**         | **Purpose**                                                                  | **Deployment Path**                          | **Use Case**                                                                                                                                                            |
 | ---------------------- | ---------------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **GX Device Build**    | Runs directly on GX devices (e.g., Cerbo GX, Ekrano GX) with a local display | `/opt/victronenergy/gui-v2` on the GX device | For devices with attached touchscreens like GX Touch 50 or GX Touch 70                                                                                                  |
-| **WebAssembly (WASM)** | Runs in a web browser, hosted on the GX device or VRM server                 | `/var/www/venus/gui-v2` on the GX device     | Access the GUI remotely via a browser, with data fetched over MQTT                                                                                                      |
+| **GX Device Build**    | Runs directly on GX devices (e.g., Cerbo GX, Ekrano GX) with a local display | `/opt/victronenergy/gui-v2/` on the GX device | For devices with attached touchscreens like GX Touch 50 or GX Touch 70                                                                                                  |
+| **WebAssembly (WASM)** | Runs in a web browser, hosted on the GX device or VRM server                 | `/var/www/venus/gui-v2/` on the GX device     | Access the GUI remotely via a browser, with data fetched over MQTT                                                                                                      |
 | **Desktop**            | Runs on a desktop (Linux, Windows, macOS)                                    | Somewhere on your local computer             | For development/testing purposes, it can get data over MQTT connection to a broker running on a GX device on the local LAN, or it can use a data simulator or mock mode |
+
+
+## Build dependency version requirements
+
+To build gui-v2 you need specific versions of Qt and emscripten.  When building for device, you need a specific Venus OS SDK version, depending on the hardware type and firmware version of the GX device you are targeting.
+
+### Device build
+
+You need to install an appropriate Venus OS SDK version, to target the (GX) device firmware version you are running on your device.  For example, to target Venus OS v3.5X you should use an SDK like `venus-dunfell-x86_64-arm-cortexa8hf-neon-toolchain-v3.50~YZ.sh`, whereas to target Venus OS v3.6X you should use an SDK like `venus-scarthgap-x86_64-arm-cortexa8hf-neon-toolchain-v3.60~YZ.sh`, and to target Venus OS v3.7X you should use an SDK like `venus-scarthgap-x86_64-arm-cortexa8hf-neon-toolchain-v3.70~YZ.sh`.
+
+Note that `dunfell` and `scarthgap` are Yocto release versions; currently `scarthgap` is used as the base for Venus OS, but in future this may change.  To see if that is still being used, see [here](https://github.com/victronenergy/venus/blob/master/.gitlab-ci.yml#L19) in the main Venus OS build script.
+
+When using the SDK to build for device, there is no need to install Qt yourself, as the SDK will contain the right Qt version.
+See https://github.com/victronenergy/venus/blob/master/configs/scarthgap/repos.conf#L5 for the meta-qt6 version pulled into the Venus OS build.
+
+If you [build using the build scripts](#building-using-the-build-scripts), installation of the latest SDK version will occur automatically.
+
+### WASM build & unit tests
+
+See https://github.com/victronenergy/gui-v2/blob/main/scripts/.env for the Qt and Emscripten versions required to build the HEAD of the main branch of gui-v2.
+
+If you use the `build-wasm-install-requirements.sh` scripts from the [`scripts` folder](https://github.com/victronenergy/gui-v2/tree/main/scripts) then the correct versions are installed automatically.
+
+### Historical version requirements
+
+Historical versions are listed for interest only.  It may also be useful if special builds are required for historical versions for any reason.
+Note that the versions listed here show the step changes only.  So, for example, every tagged version from v0.3.11 to v1.2.4 inclusive should be built with Qt 6.6.3 and emscripten 3.1.37.
+
+- gui-v2 v0.1.0 required Qt 6.2.4 and emscripten 2.0.14
+- gui-v2 v0.2.0 required Qt 6.5.2 and emscripten 3.1.25
+- gui-v2 v0.3.11 required Qt 6.6.3 and emscripten 3.1.37
+- gui-v2 v1.2.5 required Qt 6.8.3 and emscripten 3.1.56
+
 
 ## Build options
 
-There are variuous build options:
+There are various build options:
 
 -   [Building using the build scripts](#building-using-the-build-scripts)
-
     -   [Requirements to run the scripts](#requirements-to-run-the-scripts)
     -   [Requirements to build the binaries](#requirements-to-build-the-binaries)
     -   [Building to run on a GX device](#building-to-run-on-a-gx-device)
@@ -151,35 +171,32 @@ After opening an Ubuntu shell and navigating to the `gui-v2` folder, install the
         ```bash
         /opt/victronenergy/swupdate-scripts/remount-rw.sh
         ```
-    - Copy the files to `/var/www/venus/gui-v2` on the GX device, overwriting the existing files.
+    - Copy the files to `/var/www/venus/gui-v2/` on the GX device, overwriting the existing files.
 
-3. To see the changes via the VRM portal Remote Console, restart the `vrmlogger` service:
+3. To see the changes via the VRM portal Remote Console, restart the `vrmlogger` service, and then wait for 5 minutes:
 
     ```bash
     svc -t /service/vrmlogger
     ```
 
-    Alternatively, reboot the GX device.
+    Alternatively, reboot the GX device, and then wait for 5 minutes.
 
 4. If the GUI does not start or a page does not load, open the development tools of your browser and check the console.
 
+
 ## Building manually
 
-You have to install, patch and configure the requirements manually.
+Building manually is not recommended, as you have to configure, patch, build, and install dependencies manually.
+
+The information in this section easily becomes outdated as gui-v2 dependency versions change.
 
 ### Building to run on a GX device
 
 This section contains information on how to build `gui-v2` as an ARM executable to run on a GX device.
 
-It gets easily outdated and therefore you will have to replace references to Venus OS beta versions to the latest available one.
-
 #### Requirements
 
-1. Your computer must have the Venus OS SDK installed. Note that that SDK is only available for hosts running Linux, either bare metal, as VM or container and requires an AMD/Intel (x86) processor. So for example using a Apple M2 for building it is not going to work. To install that SDK, [see the Venus OS SDK instructions](https://github.com/victronenergy/venus/wiki/howto-install-and-use-the-sdk). Make sure to use the most recent SDK. This also ensures that the Qt version used for building gui-v2 is the same as the version we use, and the same as on the GX.
-2. SSH access onto GX device, see [root access](https://www.victronenergy.com/live/ccgx:root_access).
-3. A GX device with recent firmware version, instructions [here](https://github.com/victronenergy/gui-v2/wiki/Updating-the-firmware-on-the-CerboGX).
-
-To build the GUI-v2 for a GX device, ensure the following requirements are met:
+To build the gui-v2 for a GX device, ensure the following requirements are met:
 
 1. **Venus OS SDK**:
 
@@ -201,37 +218,49 @@ To build the GUI-v2 for a GX device, ensure the following requirements are met:
 Once you have installed the SDK, you can use it to build gui-v2 for GX devices:
 
 ```bash
-# source the sdk env and build
+# source the sdk env (assuming it is installed or symlinked to /opt/venus/current/)
 . /opt/venus/current/environment-setup-cortexa8hf-neon-ve-linux-gnueabi
+# build gui-v2 and install to temporary directory
 cd ~/gui-v2 # or wherever your code repository is
 git checkout -b main origin/main
 git submodule update --init
-mkdir build-gx
-cd build-gx
-cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
-cmake --build . --config MinSizeRel
+cd ..
+mkdir -p build_gui-v2 && mkdir -p install_gui-v2
+cd build_gui-v2
+cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../gui-v2/
+cmake --build . --config MinSizeRel --parallel 1
+cmake --install . --prefix ../install_gui-v2/
+# tar up the installation
+cd ../install_gui-v2/bin/
+tar -czf install_gui-v2.tar.gz *
 ```
 
-The above instructions should have built `venus-gui-v2` executable under `~/gui-v2/build/bin` directory.
-You can `scp` that executable to the device and run it directly.
-
-Stop the gui before you upload it, else some files are locked:
+Before we can install to the device, we must stop the gui service on the GX, else some files are locked:
 
 ```bash
 svc -d /service/start-gui
+kill -9 `pidof venus-gui-v2`
 ```
 
-Upload the files:
+Second, upload and extract the files:
 
 ```bash
-scp bin/venus-gui-v2 root@cerbogx:~/
+scp ~/install_gui-v2/bin/install_gui-v2.tar.gz root@cerbogx:/opt/victronenergy/gui-v2/
+ssh root@cerbogx
+cd /opt/victronenergy/gui-v2/
+tar -xzf install_gui-v2.tar.gz
+chown -R root.root *
+```
+
+Alternatively, you can `scp` just the built executable (`~/install_gui-v2/bin/venus-gui-v2`) to the device to run it directly (but this will not transfer QML files to the device, so there are some edge-cases (e.g. load-from-filesystem mode) where this will not work as expected, so full installation of all artifacts is recommended instead):
+
+```bash
+scp ~/install_gui-v2/bin/venus-gui-v2 root@cerbogx:~/
 ssh root@cerbogx
 ./venus-gui-v2
 ```
 
-Normally, venus-gui-v2 is installed to `/opt/victronenergy/gui-v2/` on device.
-
-Start the gui again:
+After installing the binary, you can start the gui service again:
 
 ```bash
 svc -u /service/start-gui
@@ -253,20 +282,22 @@ Finally, this chapter contains two sections explaining how to install it on the 
 
 Note that the WASM blob will either be served directly by the CerboGX on local LAN, or by VRM over the internet.  In the latter case, some specific semantics apply (for internal developers, see: https://github.com/victronenergy/venus-private/wiki/gui-v2-WASM-and-VRM) but should be seamless for clients.
 
-#### Use the correct Qt and emscriptem versions
+#### Use the correct Qt and emscripten versions
 
-Now and then we switch to newer versions of those. And then updating this wiki page is easily forgotten. Hence, before doing all the installing and building of the toolchain, first check what versions we use at the moment by checking the versions used in [our wasm ci workflow](https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/build-wasm.yml).
+Now and then we switch to newer versions of Qt (and the associated required version of emscripten), and updating this wiki page is easily forgotten. Hence, before doing all the installing and building of the toolchain, first check what versions we use at the moment by checking the versions used in [our wasm ci workflow](https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/build-wasm.yml) and/or the [.env script](https://github.com/victronenergy/gui-v2/blob/main/scripts/.env).
 
 #### Building for WebAssembly on Linux computer
 
 This section contains information about how to build `gui-v2` using a similar environment as is used to build official releases.
 The canonical build steps can be found in the GitHub Action script: [`build-wasm.yml`](https://github.com/victronenergy/gui-v2/blob/main/.github/workflows/build-wasm.yml).
 
-Installation instructions are using [aqt](https://aqtinstall.readthedocs.io/en/latest/getting_started.html) for installing Qt. Of course it is also possible to install all using the normal Maintenance tool, here `aqt` is used because it is more suitable for automated installs.
+These installation instructions are using [aqt](https://aqtinstall.readthedocs.io/en/latest/getting_started.html) for installing Qt. Of course it is also possible to install all using the official Qt Maintenance Tool, but here `aqt` is used because it is more suitable for automated installs.
+
+(If you want to use Qt installed via the Qt Maintenance Tool instead, first perform the steps described in the upcoming section "Install emscripten", and then ensure that you use the Qt Maintenance Tool to install Qt For WebAssembly, the Qt Shader Tools and Qt WebSockets modules, and the CMake developer tool, before proceeding to the upcoming section "Build and install QtMQTT".  After that, you may proceed to "Build the wasm files".)
 
 ##### Installing dependencies
 
-Starting with a recent Ubuntu linux distribution:
+Starting with a recent (e.g. 24.04) Ubuntu Linux distribution:
 
 ```bash
 sudo apt-get install -y g++ build-essential mesa-common-dev libssl-dev \
@@ -291,8 +322,8 @@ sudo snap install yq
 Notice that the versions and install directory are set using environment variables. Make sure to source these first before copy/pasting the rest of the instructions. Check also the currently used versions [here](https://github.com/victronenergy/gui-v2/blob/main/scripts/.env):
 
 ```bash
-export EMSCRIPTEN=3.1.37
-export QT_VERSION=6.6.3
+export EMSCRIPTEN=3.1.56
+export QT_VERSION=6.8.3
 export OUTPUTDIR=/opt/venus/build-gx-hostedtoolcache
 ```
 
@@ -318,8 +349,8 @@ aqt install-tool linux desktop tools_cmake --outputdir ${OUTPUTDIR}/Qt
 
 ##### Patching
 
-If you've used the Maintenance tool for installation so far, this might not be needed. The aqt install however does miss some needed settings. It lacks some executable bits and has some paths wrong. On the Github Action side, the `qt-fixes.sh` shell script takes
-care of this. _If_ you have used the same `OUTPUTDIR` (`/opt/venus/build-gx-hostedtoolcache`) _and_ you have `yq` installed, you can run the script: `./.github/patches/qt-fixes.sh` to do these patches for you. Otherwise please check the script and do these patches manually.
+If you've used the Qt Maintenance Tool for installation so far, this might not be needed. The aqt install however does miss some needed settings. It lacks some executable bits and has some paths wrong. On the Github Action side, the `qt-fixes.sh` shell script takes
+care of this. _If_ you have used the same `OUTPUTDIR` (`/opt/venus/build-gx-hostedtoolcache`) _and_ you have `yq` installed, you can run the script: `./.github/patches/qt-fixes.sh` to do these patches for you. Otherwise please check that script and perform that patching manually.
 
 ##### Install emscripten
 
@@ -365,19 +396,19 @@ The build artifacts then need to be processed as per the "Patch and pack" instru
 
 #### Building for WebAssembly on Windows computer
 
-First, install emscripten of the appropriate version (for Qt 6.6.3, `emsdk install 3.1.37; emsdk activate 3.1.37`).
-Second, install Qt For WebAssembly 6.6.3 via the Qt Maintenance Tool.
-Then, build and install the QtMqtt module manually (as a binary build isn't offered in the maintenance tool yet):
+First, install emscripten of the appropriate version (for Qt 6.8.3, `emsdk install 3.1.56; emsdk activate 3.1.56`).
+Second, install Qt For WebAssembly 6.8.3 via the Qt Maintenance Tool, and also include the Qt Shader Tools and Qt WebSockets modules.
+Then, build and install the QtMQTT module manually (as a binary build isn't offered in the Qt Maintenance Tool yet):
 
 ```batch
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
-git checkout 6.6.3
+git checkout 6.8.3
 mkdir build && cd build
 CALL "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64
 C:\Development\emscripten\emsdk\emsdk_env.bat
 set PATH=C:\Development\Qt\Tools\CMake_64\bin;%PATH%
-C:\Development\Qt\6.6.3\wasm_singlethread\bin\qt-configure-module.bat ..
+C:\Development\Qt\6.8.3\wasm_singlethread\bin\qt-configure-module.bat ..
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 ```
@@ -385,14 +416,13 @@ C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 Note that the vcvarsall.bat path may differ depending on which version of VS you have installed, e.g.:
 `CALL "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64`
 
-Note:
-
+Note for older Qt 6.6.3 builds:
 -   Building qtmqtt 6.6.3 for wasm_singlethread on Windows 11 seems to have a couple of quirks.
 -   First, need to edit `~/Qt/6.6.3/wasm_singlethread/lib/cmake/Qt6BuildInternals/QtBuildInternalsExtra.cmake` to ensure that the Qt paths are properly escaped (e.g. `C:\\Development\\Qt\\6.6.3\\wasm_singlethread` instead of `C:\Development\Qt\6.6.3\wasm_singlethread`
 -   Second, need to specify an install prefix manually (e.g. `C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --prefix "C:\\Development\\Qt\\6.6.3\\wasm_singlethread" --verbose` for the final step).
 -   See https://github.com/victronenergy/gui-v2/issues/441#issuecomment-1681609453 for full instructions.
 
-Once you have installed and built QtMqtt for Qt For WebAssembly, you can build gui-v2 as per normal using QtCreator.
+Once you have installed and built QtMQTT for Qt For WebAssembly, you can build gui-v2 as per normal using QtCreator.
 
 The build artifacts then need to be processed as per the "Patch and pack" instructions [below](#patch-and-pack-the-webassembly-files) before they can be [installed to GX device](#installing-the-webassembly-artifacts-to-GX-device).
 
@@ -400,12 +430,12 @@ The build artifacts then need to be processed as per the "Patch and pack" instru
 
 The WebAssembly application needs to be served by a webserver.
 
-The CerboGX has its own nginx HTTP server, and by default serves the content from `/var/www/venus/gui-v2` to the path `http://<ip_address>/gui-v2/`, which is why we [install WebAssembly artifacts to GX device](#installing-the-artifacts-to-GX-device).
+The CerboGX has its own nginx HTTP server, and by default serves the content from `/var/www/venus/gui-v2/` to the path `http://<ip_address>/gui-v2/`, which is why we [install WebAssembly artifacts to GX device](#installing-the-artifacts-to-GX-device).
 
 However, on desktop, you can serve it with emrun or another local webserver:
 
 ```batch
-C:\Development\emscripten\emsdk\python\3.9.2-1_64bit\python.exe \
+C:\Development\emscripten\emsdk\python\3.13.3_64bit\python.exe \
   C:/Development/emscripten/emsdk/upstream/emscripten/emrun.py \
     --browser chrome --port 30000 --no_emrun_detect
     --serve_after_close C:/build-wasm/artifacts/wasm/index.html
@@ -415,29 +445,34 @@ Note: any simple web server should suffice, if you don't have emrun.
 
 Also note that the WebAssembly build will try to connect to the localhost by default. When serving the build from your host machine rather than the GX device, you will need to tell it to connect to a GX device on your network, by adding `?mqtt=ws://gx.device.ip.address:9001` to the url.
 
+If you get an error like: `module cgi not found` after updating the version of emscripten you use to build gui-v2, this may be fixed by doing:
+```batch
+C:\Development\emscripten\emsdk\python\3.13.3_64bit\python.exe -m pip install legacy-cgi
+```
+
 #### Building for WebAssembly on Mac OS X computer
 
-First, install emscripten of the appropriate version (for Qt 6.6.3, `emsdk install 3.1.37; emsdk activate 3.1.37`).
-Second, install Qt For WebAssembly 6.6.3 via the Qt Maintenance Tool.
-Then, build and install the QtMqtt module manually (as a binary build isn't offered in the maintenance tool yet):
+First, install emscripten of the appropriate version (for Qt 6.8.3, `emsdk install 3.1.56; emsdk activate 3.1.56`).
+Second, install Qt For WebAssembly 6.8.3 via the Qt Maintenance Tool, as well as the Qt Shader Tools and Qt WebSockets modules.
+Then, build and install the QtMQTT module manually (as a binary build isn't offered in the maintenance tool yet):
 
-NOTE: when building for WebAssembly, run `source /path/to/emsdk_env.sh` before building to ensure that the emscripten toolchain is found, and use the `qt-cmake` and `--prefix` for Qt For WebAssembly (e.g. `~/Qt6/6.6.3/wasm_singlethread`) instead of the desktop Qt.
+NOTE: when building for WebAssembly, run `source /path/to/emsdk_env.sh` before building to ensure that the emscripten toolchain is found, and use the `qt-cmake` and `--prefix` for Qt For WebAssembly (e.g. `~/Qt6/6.8.3/wasm_singlethread`) instead of the desktop Qt.
 
 ```sh
-# assumes Qt For WebAssembly 6.6.3 is installed under ~/Qt6/6.6.3/wasm_singlethread
+# assumes Qt For WebAssembly 6.8.3 is installed under ~/Qt6/6.8.3/wasm_singlethread
 cd ~/Qt6/
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
-git checkout 6.6.3
+git checkout 6.8.3
 cd ~/Qt6/
 mkdir -p build-qtmqtt
 
 # assumes you have installed emscripten to ~/emscripten/emsdk
 source ~/emcripten/emsdk/emsdk_env.sh
 cd ~/Qt6/build-qtmqtt
-~/Qt6/6.6.3/wasm_singlethread/bin/qt-cmake ~/Qt6/qtmqtt
+~/Qt6/6.8.3/wasm_singlethread/bin/qt-cmake ~/Qt6/qtmqtt
 cmake --build .
-cmake --install . --prefix ~/Qt6/6.6.3/wasm_singlethread --verbose
+cmake --install . --prefix ~/Qt6/6.8.3/wasm_singlethread --verbose
 ```
 
 After building and installing the QtMqtt module as above, you can now build gui-v2 for WebAssembly, either using QtCreator, or via the following steps:
@@ -448,7 +483,7 @@ cd gui-v2
 git submodule update --init
 mkdir build
 cd build/
-~/Qt6/6.6.3/wasm_singlethread/bin/qt-cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
+~/Qt6/6.8.3/wasm_singlethread/bin/qt-cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
 /opt/Qt/Tools/CMake/bin/cmake --build .
 ```
 
@@ -471,61 +506,63 @@ The following script can be used for this purpose:
 ```sh
 #!/bin/sh
 
-# run this after cd build-wasm directory.
-# artifacts will be under ./artifacts/wasm
+# Run this after `cd ~/build-wasm/` directory
+# (assumes gui-v2 repo is `~/gui-v2/` directory).
+# Artifacts will be under ./artifacts/wasm
 # ready for scp to device.
 
 mkdir -p artifacts/wasm
 cp venus-gui-v2.html venus-gui-v2.js venus-gui-v2.wasm qtloader.js victronenergy.svg victronenergy-light.svg mockup.svg artifacts/wasm/
+cp -r ../gui-v2/wasm/icons artifacts/wasm/
 mv artifacts/wasm/venus-gui-v2.html artifacts/wasm/index.html
 grep -q -E '^var createQtAppInstance' artifacts/wasm/venus-gui-v2.js
 sed -i "s%^var \(createQtAppInstance\)%window.\1%" artifacts/wasm/venus-gui-v2.js
+grep -qxF "window.createQtAppInstance = venus_gui_v2_entry;" artifacts/wasm/venus-gui-v2.js || echo "window.createQtAppInstance = venus_gui_v2_entry;" >> artifacts/wasm/venus-gui-v2.js
 cp ../gui-v2/.github/patches/Makefile artifacts/wasm/
 cp ../gui-v2/LICENSE.txt artifacts/wasm/
 cd artifacts/wasm/
+stat -c%s venus-gui-v2.wasm > venus-gui-v2.wasm.size
 gzip -k -9 venus-gui-v2.wasm
 sha256sum venus-gui-v2.wasm > venus-gui-v2.wasm.sha256
+rm venus-gui-v2.wasm
 ```
+
+Note: the above script might get out of date; if unsure please check the (build-wasm.sh)[https://github.com/victronenergy/gui-v2/blob/main/scripts/build-wasm.sh] script for details of the up-to-date patch-and-pack requirements.
 
 #### Installing the WebAssembly artifacts to GX device
 
 Once the WebAssembly build artifacts are ready, they can be installed to the device:
 
 ```sh
-cd ~/gui-v2/build-wasm/artifacts/wasm
+cd ~/build-wasm/artifacts/wasm
 make
-scp LICENSE.txt index.html qtloader.js venus-gui-v2.js venus-gui-v2.wasm.gz venus-gui-v2.wasm.sha256 victronenergy.svg victronenergy-light.svg mockup.svg root@cerbogx:/var/www/venus/gui-v2/
+scp * root@cerbogx:/var/www/venus/gui-v2/
 ```
 
 Note: you might need to make the filesystem writable first, via running `# /opt/victronenergy/swupdate-scripts/resize2fs.sh` on device.
 
-Now reboot the GX device, and wait 10 minutes. VRM should be notified of the change to the gui-v2 version, so that it can be launched from VRM.
-You may now launch gui-v2 either from your Local LAN (by browsing to `https://gx.device.ip.address/gui-v2/`) or from VRM (by clicking the `gui-v2` button when logged into the VRM website and viewing the relevant installation).
+Now reboot the GX device (so that Nginx will serve the new content, and vrmlogger will inform VRM of the updated WASM blob), and wait 10 minutes. VRM should be notified of the change to the gui-v2 version, so that it can be launched from VRM.
+You may now launch gui-v2 either from your Local LAN (by browsing to `https://gx.device.ip.address/gui-v2/`) or from VRM (by clicking the `Remote Console` button when logged into the VRM website and viewing the relevant installation).
+
 
 ### Building to run on desktop
 
 This section contains information on how to build gui-v2 as a desktop executable on either Windows, Mac OS X, or Linux.
 
-This is mostly for development/testing purposes, as desktop builds are not a supported target. It can be useful for developers as desktop builds still have access to the `--mock` backend, or unsecured MQTT broker backend via `--mqtt gx.device.ip.address` argument.
-
-#### Use the correct Qt version
-
-When building Venus OS, a specific version of Qt is used (currently Qt 6.6.2, but this can change without this wiki being updated). Before attempting the instructions below, check if the mentioned versions are outdated (either by: logging into a GX device using SSH and checking `ls /usr/lib | grep Qt6`; OR by checking this file: https://github.com/victronenergy/venus/blob/master/configs/scarthgap/repos.conf#L5).
-
-Note that Scarthgap is also a version (in this case, of OpenEmbedded), and in the future that will updated, so instructions which include a path with Scarthgap in it may also be outdated in future.
+This is mostly for development/testing purposes, as desktop builds are NOT a supported target. It can be useful for developers as desktop builds still have access to the `--mock` backend, or unsecured MQTT broker backend via `--mqtt gx.device.ip.address` argument.
 
 #### Building for Windows Desktop
 
-First, install Qt 6.6.2 including Qt Shader Tools and also (from Additional Libraries) Qt WebSockets, using the Qt Maintenance Tool.
-Second, build and install QtMqtt manually:
+First, install Qt 6.8.3 including Qt Shader Tools and also (from Additional Libraries) Qt WebSockets, using the Qt Maintenance Tool.
+Second, build and install QtMQTT manually:
 
 ```batch
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
-git checkout 6.6.2
+git checkout 6.8.3
 mkdir build && cd build
-CALL "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64
-C:\Development\Qt\6.6.2\msvc2019_64\bin\qt-configure-module.bat ..
+CALL "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64
+C:\Development\Qt\6.8.3\msvc2022_64\bin\qt-configure-module.bat ..
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --build .
 C:\Development\Qt\Tools\CMake_64\bin\cmake.exe --install . --verbose
 ```
@@ -540,20 +577,20 @@ You can run gui-v2 with the `--mock` argument to test with the mock backend.
 
 (This is what the Venus OS team members usually use: mac and linux.)
 
-First, install Qt 6.6.2 including Qt Shader Tools and also (from Additional Libraries) Qt WebSockets, using the Qt Maintenance Tool.
-Second, build and install QtMqtt manually:
+First, install Qt 6.8.3 including Qt Shader Tools and also (from Additional Libraries) Qt WebSockets, using the Qt Maintenance Tool.
+Second, build and install QtMQTT manually:
 
 ```sh
 cd ~/Qt6/
 git clone https://github.com/qt/qtmqtt.git
 cd qtmqtt
-git checkout 6.6.2
+git checkout 6.8.3
 cd ~/Qt6/
 mkdir -p build-qtmqtt
 cd ~/Qt6/build-qtmqtt
-~/Qt6/6.6.2/macos/bin/qt-cmake ~/Qt6/qtmqtt # or g++ instead of macos
+~/Qt6/6.8.3/macos/bin/qt-cmake ~/Qt6/qtmqtt # or g++ instead of macos for linux builds
 cmake --build .
-cmake --install . --prefix ~/Qt6/6.6.2/macos --verbose  # or g++ instead of macos
+cmake --install . --prefix ~/Qt6/6.8.3/macos --verbose  # or g++ instead of macos for linux builds
 ```
 
 Finally, you can build gui-v2 using QtCreator, or via the following steps:
@@ -564,13 +601,13 @@ cd gui-v2
 git submodule update --init
 mkdir build
 cd build/
-~/Qt6/6.6.2/macos/bin/qt-cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../
+~/Qt6/6.8.2/macos/bin/qt-cmake -DCMAKE_BUILD_TYPE=MinSizeRel ../  # or g++ instead of macos for linux builds
 cmake --build .
 ```
 
 You can run gui-v2 with the `--mock` argument to test with the mock backend. (On Mac OS X, this is via: `open bin/venus-gui-v2.app --args --mock`.)
 
-On Mac OS X, you may need to manually set the Qt6_DIR environment variable via `export Qt6_DIR=/Users/username/Qt/6.6.3/macos/lib/cmake/Qt6/` if the above instructions do not work (typically: if you are using cmake from ~/Qt/Tools/CMake/bin rather than via the version-specific qt-cmake wrapper).
+On Mac OS X, you may need to manually set the Qt6_DIR environment variable via `export Qt6_DIR=/Users/username/Qt/6.8.3/macos/lib/cmake/Qt6/` if the above instructions do not work (typically: if you are using cmake from ~/Qt/Tools/CMake/bin rather than via the version-specific qt-cmake wrapper).
 
 For troubleshooting, read these issues of others that went through this before you:
 
