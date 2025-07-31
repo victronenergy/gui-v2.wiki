@@ -18,8 +18,8 @@ gui-v2's minor version numbers relate specifically and only to the version of Ve
 
 The patch version number is incremented periodically (via a new tag), and this new "build" of gui-v2 will be made available for inclusion in a candidate (possibly beta candidate) release of Venus OS.  Two consecutive patch versions of gui-v2 usually include a smallish amount of individual changes / commits (although the maximum allowable amount isn't defined in our process).  We generally aim to tag a new version (and thus make a new build available for inclusion in a Venus OS release) approximately once per week, normally.
 
-When a Venus OS series is close to leaving beta stage (i.e. close to becoming a final release candidate for public consumption) two things generally happen:
-1) the number of individual commits per release should get smaller, possibly only one or two
+When a Venus OS series is close to leaving beta stage (i.e. close to becoming a final release candidate for public consumption) some things generally happen:
+1) the number of individual commits per release should get smaller, possibly only one or two, to improve regression isolation
 2) the frequency of tagging / new patch version may increase, as we fix and release important gui-v2 bugs on a daily basis as required
 3) the frequency of tagging / new patch version may decrease, if we have fixed all gui-v2 specific bugs which block the release; because no new features or other risky changes should ever be merged close to a release (i.e. stabilisation period).
 
@@ -38,7 +38,7 @@ Every new tag specifies a "release" of gui-v2, which may or may not be included 
 
 When a new release is made, an entry associated with that release should be added to https://github.com/victronenergy/venus-private/wiki/todo and the format of the entry should conform with the format described in https://github.com/victronenergy/venus-private/wiki/todo-way-of-working.
 
-For example, let's say we just tagged version vX.Y.Z in `main` branch, where there exist two commits/changes since the previous tag: "Fix bug in component C" and "Add foo feature to bar", where the first commit makes use of a path which was only added in venus-platform vA.B.C, and the second commit requires adding a new integer setting with default value 1 with path "Gui2/SomeNewSetting" to the system, we might have the following entry:
+For example, let's say we just tagged version vX.Y.Z in `main` branch, where there exist three commits/changes since the previous tag: "Fix bug in component C", "Add foo feature to bar", and "Fix critical bug in component D", where the first commit makes use of a path which was only added in venus-platform vA.B.C, and the second commit requires adding a new integer setting with default value 1 with path "Gui2/SomeNewSetting" to the system, we might have the following entry:
 
 ```
 * gui-v2 and gui-v2-webassembly vX.Y.Z
@@ -48,6 +48,7 @@ For example, let's say we just tagged version vX.Y.Z in `main` branch, where the
   * Changelog
     * Fix bug in component C
     * Add foo feature to bar
+    * Fix critical bug in component D
 ```
 
 The Venus OS maintainer may then pull that updated gui-v2 version into a build for the next release of the current version of Venus OS.
@@ -58,10 +59,35 @@ If a given release of gui-v2 is a "backport release" (i.e. created from a series
 
 For example:
 ```
-* gui-v2 and gui-v2-webassembly vX.Y.Z (**backport candidate** for v3.6x series)
+* gui-v2 and gui-v2-webassembly vT.U.V (**backport candidate** for v3.6x series)
   * Changelog
-    * Fix critical bug in Component C
+    * Fix critical bug in Component D
 ```
+
+However, usually a release will be main from the main branch at the same time as the backport branch, and in this case you should instead mark individual backported commits separately in the main branch release's changelog.  For example:
+```
+* gui-v2 and gui-v2-webassembly vX.Y.Z
+  * Dependencies
+    * venus-platform vA.B.C
+    * Requires a new setting: Gui2/SomeNewSetting 1 i 0 1
+  * Changelog
+    * Fix bug in component C
+    * Add foo feature to bar
+    * Fix critical bug in component D (**backport candidate** already released in gui-v2 vT.U.V for Venus OS v3.6x)
+```
+
+If you have NOT YET cherry-picked a commit from main to the backport branch (as you have not been given permission to backport it), but you think that it SHOULD be backported, you may mark it for discussion in the following way when making a main branch release:
+```
+* gui-v2 and gui-v2-webassembly vX.Y.Z
+  * Dependencies
+    * venus-platform vA.B.C
+    * Requires a new setting: Gui2/SomeNewSetting 1 i 0 1
+  * Changelog
+    * Fix bug in component C
+    * Add foo feature to bar
+    * Fix critical bug in component D (**backport candidate** not yet backported)
+```
+... or alternatively just ping someone on slack to ask about it.  This is ESPECIALLY important if the fix entails any dependency updates!!!
 
 ## Examples ##
 
@@ -93,6 +119,6 @@ They must do the following:
 2) Reset their local copy of `main` branch back to the most recent tag (which should have been released in Venus OS v3.70), i.e.: `git reset --hard v1.2.x`
 3) Create a series-specific branch from `main` at this point, named for the series e.g. `v3.70`, i.e.: `git push origin main:v3.70`
 4) Reset their local copy of `main` branch up to the latest remote `main` content again: `git reset --hard origin/main`
-5) Bump the minor version in `main` now that it will be targeted at the NEXT release series of Venus OS (i.e. v3.80), to v1.3.0.  Push this bump-version commit to the remote main, then tag the new version v1.3.0 and push that tag also.  Add an entry to the release-todo wiki for this new v1.3.0 version.
+5) Bump the minor version in `main` now that it will be targeted at the NEXT release series of Venus OS (i.e. v3.80), to v1.3.0.  Push this bump-version commit to the remote main, then tag the new version `git tag -a v1.3.0 -m "Bump minor version"` and push that tag also.  Add an entry to the release-todo wiki for this new v1.3.0 version.
 
 If you have any doubts: don't do anything, just ask Chris for help.
