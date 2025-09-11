@@ -222,6 +222,7 @@ Fuel Cell
 Meter                # i.e. grid or genset meter
 Heatpump
 Motordrive
+Relays
 Tank
 Temperature
 Switch               # i.e. a switching device, NOT the Switches pane view/page
