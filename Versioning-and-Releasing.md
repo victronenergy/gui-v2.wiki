@@ -185,6 +185,7 @@ The list of keywords follows, from least-specific to most-specific:
 # A: broad scope keywords
 Performance
 Translations
+UI Controls
 
 # B: page keywords
 Settings
@@ -203,11 +204,12 @@ DC Load
 Platform             # i.e. venus-platform related fix
 CAN Bus              # i.e. RV-C etc
 MQTT
+Inverter/Charger     # for changes applying to any type of inverter/charger services
 
 # D: class of device type keywords
 PV Inverter
 Inverter             # i.e. VE.Direct inverters plus Inverter RS
-Inverter/Charger     # i.e. VE.Bus inverter/chargers
+Vebus                # i.e. VE.Bus services
 AC Charger
 Solar Charger
 EV Charger
