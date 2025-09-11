@@ -232,7 +232,9 @@ Lynx BMS
 ... etc
 ```
 
-The goal is that to generate a changelog for a release, we can simply do:
+## Changelog Generation ##
+
+If all commits use the formatting and keywords specified above, generating a changelog for a release can be done with:
 ```
 git log --pretty=format:%s | head -n$(git rev-list $(git describe --tags --abbrev=0)..HEAD --count) | sort
 ```
