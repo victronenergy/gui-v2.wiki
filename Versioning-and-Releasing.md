@@ -172,11 +172,11 @@ For example:
 4) if the developer is making a change which affects performance only (not functionality) of some subset of pages, they should choose the "Performance" keyword
 
 The keywords fall into the following rough categories, listed here from least-specific to most-specific:
-A) keywords for changes whose scope is not limited to any specific device type or application page
-B) keywords for changes whose scope is limited to a specific application page
-C) keywords for changes whose scope is limited to a specific aggregation service
-D) keywords for changes whose scope is limited to a specific class of device types
-E) keywords for changes whose scope is limited to a specific device type
+* A) keywords for changes whose scope is not limited to any specific device type or application page
+* B) keywords for changes whose scope is limited to a specific application page
+* C) keywords for changes whose scope is limited to a specific aggregation service
+* D) keywords for changes whose scope is limited to a specific class of device types
+* E) keywords for changes whose scope is limited to a specific device type
 
 Note that the keywords for (D) above roughly map to the DBus API paths (see https://github.com/victronenergy/venus/wiki/dbus), however in some cases they will differ slightly (for more specificity or clarity).
 
