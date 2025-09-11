@@ -122,3 +122,112 @@ They must do the following:
 5) Bump the minor version in `main` now that it will be targeted at the NEXT release series of Venus OS (i.e. v3.80), to v1.3.0.  Push this bump-version commit to the remote main, then tag the new version `git tag v1.3.0` and push that tag also.  Add an entry to the release-todo wiki for this new v1.3.0 version.
 
 If you have any doubts: don't do anything, just ask Chris for help.
+
+## Commit Messages ##
+
+To simplify the task of changelog generation when making a release, it is important that every commit message follows a specific form.
+
+The commit title should be prefixed with a keyword which identifies the type of device or feature being modified, followed by a colon, and then a concise summary of the change.  The entire commit title must not exceed 72 characters in length.
+
+The commit description should detail why the change the was made (unless it is obvious), and it should explain the reasoning behind any design decisions (unless the change is too simple to warrant such explanation).  It should also list any dependencies or system-level assumptions that the change relies on.  It must end with a backlink to the issue that the commit is associated with.  Each line of the description must not exceed 72 characters in length.
+
+In summary, the format of the commit message is as follows:
+```
+<Keyword>: <What was done in the commit>
+
+<Why the change was made>
+<Design decisions>
+<Dependencies>
+
+[Fixes/Contributes to issue] #ABCD
+```
+
+For example:
+```
+Multi RS: Fix calculation of total AC input power
+
+Previously, the code summed power from a single phase 3 times,
+instead of summing the power from each of the 3 different phases.
+This commit ensures that we iterate over the phases correctly
+during summation.
+
+Use a 1Hz timer to trigger power re-calculation to align with
+gui-v1 and to ensure that we don't re-calculate too frequently.
+
+Fixes #1261
+```
+
+### Commit Keywords ###
+
+When reading the changelog, users want to know if a particular change will affect their system.
+Each user will have different devices connected to their system, and they know which device types they have.
+As such, the keywords we use as commit title prefixes should map to specific device types (or categories of devices).
+
+When choosing a keyword, the developer should select the most-specific keyword which encapsulates the scope of changes made in the commit.
+
+For example:
+1) if the developer is making a change which specifically affects settings of Multi RS inverter-charger units, they should choose the "Multi RS" keyword
+2) if the developer is making a change which affects settings of all types of inverter-charger units, they should choose the "Inverter/Charger" keyword
+3) if the developer is making a change which affects settings pages generically, they should choose the "Settings" keyword
+4) if the developer is making a change which affects performance only (not functionality) of some subset of pages, they should choose the "Performance" keyword
+
+The keywords fall into the following rough categories, listed here from least-specific to most-specific:
+A) keywords for changes whose scope is not limited to any specific device type or application page
+B) keywords for changes whose scope is limited to a specific application page
+C) keywords for changes whose scope is limited to a specific aggregation service
+D) keywords for changes whose scope is limited to a specific class of device types
+E) keywords for changes whose scope is limited to a specific device type
+
+Note that the keywords for (D) above roughly map to the DBus API paths (see https://github.com/victronenergy/venus/wiki/dbus), however in some cases they will differ slightly (for more specificity or clarity).
+
+The list of keywords follows, from least-specific to most-specific:
+```
+# A: broad scope keywords
+Performance
+Translations
+
+# B: page keywords
+Settings
+Notifications
+Levels
+Overview
+Brief
+Boat
+Controls             # i.e. control cards view page
+Switches             # i.e. switches cards view page
+
+# C: aggregation service or subsystem keywords
+AC System
+DC System
+DC Load
+Platform             # i.e. venus-platform related fix
+CAN Bus              # i.e. RV-C etc
+MQTT
+
+# D: class of device type keywords
+PV Inverter
+Inverter             # i.e. VE.Direct inverters plus Inverter RS
+Inverter/Charger     # i.e. VE.Bus inverter/chargers
+AC Charger
+Solar Charger
+EV Charger
+DCDC Converter
+Battery
+ESS
+Genset
+Alternator
+Fuel Cell
+Meter                # i.e. grid or genset meter
+Heatpump
+Motordrive
+Tank
+Temperature
+Switch               # i.e. a switching device, NOT the Switches pane view/page
+GPS                  # i.e. global positioning system
+BLE                  # i.e. bluetooth low energy
+
+# E: specific device type keywords
+Multi RS
+Lynx BMS
+... etc
+```
