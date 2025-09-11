@@ -98,7 +98,7 @@ At this point, the developer notices that there have been a significant number o
 1) build and test current `main` content on all platforms, ensuring no regressions have been introduced.
 2) create a "Bump version to v1.2.y" commit in `main` branch (where `y` is one larger than the most recent patch version number tagged in the `main` branch of gui-v2).
 3) push it to the git repository remote with: `git push origin main:main`
-4) create the new tag with: `git tag -a v1.2.y -m "Short description of most important changes since last tag"`
+4) create the new tag locally with: `git tag v1.2.y`
 5) push the tag to the git repository remote with: `git push origin v1.2.y`
 6) add an entry to the release-todo wiki as described above
 
@@ -107,7 +107,7 @@ At that point, the developer is told by the Venus OS maintainer that a specific 
 1) build and test current `v3.60` content on all platforms, ensuring no regressions have been introduced.
 2) create a "Bump version to v1.1.z" commit in `v3.60` branch (note the minor version of `1` is for Venus OS v3.60 series releases, and here `z` should just be one larger than the most recent patch version number tagged in the `v3.60` branch of gui-v2).
 3) push it to the git repository remote with: `git push origin v3.60:v3.60`
-4) create the new tag with: `git tag -a v1.1.z -m "Short description of cherry-picked change"`
+4) create the new tag locally with: `git tag v1.1.z`
 5) push the tag to the git repository remote with: `git push origin v1.1.z`
 6) add a "backport release" entry to the release-todo wiki as described above
 
@@ -119,6 +119,6 @@ They must do the following:
 2) Reset their local copy of `main` branch back to the most recent tag (which should have been released in Venus OS v3.70), i.e.: `git reset --hard v1.2.x`
 3) Create a series-specific branch from `main` at this point, named for the series e.g. `v3.70`, i.e.: `git push origin main:v3.70`
 4) Reset their local copy of `main` branch up to the latest remote `main` content again: `git reset --hard origin/main`
-5) Bump the minor version in `main` now that it will be targeted at the NEXT release series of Venus OS (i.e. v3.80), to v1.3.0.  Push this bump-version commit to the remote main, then tag the new version `git tag -a v1.3.0 -m "Bump minor version"` and push that tag also.  Add an entry to the release-todo wiki for this new v1.3.0 version.
+5) Bump the minor version in `main` now that it will be targeted at the NEXT release series of Venus OS (i.e. v3.80), to v1.3.0.  Push this bump-version commit to the remote main, then tag the new version `git tag v1.3.0` and push that tag also.  Add an entry to the release-todo wiki for this new v1.3.0 version.
 
 If you have any doubts: don't do anything, just ask Chris for help.
