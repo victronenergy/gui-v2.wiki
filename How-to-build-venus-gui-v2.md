@@ -15,7 +15,7 @@ To build gui-v2 you need specific versions of Qt and emscripten.  When building 
 
 ### Device build
 
-You need to install an appropriate Venus OS SDK version, to target the (GX) device firmware version you are running on your device.  For example, to target Venus OS v3.5X you should use an SDK like `venus-dunfell-x86_64-arm-cortexa8hf-neon-toolchain-v3.50~YZ.sh`, whereas to target Venus OS v3.6X you should use an SDK like `venus-scarthgap-x86_64-arm-cortexa8hf-neon-toolchain-v3.60~YZ.sh`, and to target Venus OS v3.7X you should use an SDK like `venus-scarthgap-x86_64-arm-cortexa8hf-neon-toolchain-v3.70~YZ.sh`.
+You need to install an appropriate [Venus OS SDK](https://updates.victronenergy.com/feeds/venus/testing/sdk/) version, to target the (GX) device firmware version you are running on your device.  For example, to target Venus OS v3.5X you should use an SDK like `venus-dunfell-x86_64-arm-cortexa8hf-neon-toolchain-v3.50~YZ.sh`, whereas to target Venus OS v3.6X you should use an SDK like `venus-scarthgap-x86_64-arm-cortexa8hf-neon-toolchain-v3.60~YZ.sh`, and to target Venus OS v3.7X you should use an SDK like `venus-scarthgap-x86_64-arm-cortexa8hf-neon-toolchain-v3.70~YZ.sh`.
 
 Note that `dunfell` and `scarthgap` are Yocto release versions; currently `scarthgap` is used as the base for Venus OS, but in future this may change.  To see if that is still being used, see [here](https://github.com/victronenergy/venus/blob/master/.gitlab-ci.yml#L19) in the main Venus OS build script.
 
