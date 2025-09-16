@@ -19,7 +19,7 @@ After installation succeeds and the device reboots, you should run the resize2fs
 
 ### Offline Updates ###
 
-When testing a specific image (.swu file), an offline update should be performed after the image file is made available for installation.
+When testing a specific image (.swu file) from the images feed (e.g. https://updates.victronenergy.com/feeds/venus/testing/images/einstein/), an offline update should be performed after the image file is made available for installation.
 
     cerbogx # mkdir -p /data/swu
     host $ scp venus-swu-einstein-img.swu root@cerbogx:/data/swu
