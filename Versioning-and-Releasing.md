@@ -205,6 +205,7 @@ Platform             # i.e. venus-platform related fix
 CAN Bus              # i.e. RV-C etc
 MQTT
 Inverter/Charger     # for changes applying to any type of inverter/charger services
+AC In                # generic AC input issues
 
 # D: class of device type keywords
 PV Inverter
