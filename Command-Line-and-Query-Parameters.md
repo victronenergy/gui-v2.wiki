@@ -47,6 +47,7 @@ For WebAssembly builds, the following URL query parameters are supported (exampl
 | `nodeRedUrl`    | Node-RED URL                                      | `https://192.168.1.132:1881/`     |
 | `signalKUrl`    | Signal K URL                                      | `http://192.168.1.132:3000/`      |
 | `colorScheme`   | Color scheme (`dark`, `light`, `auto`, `default`) | `dark`                            |
+| `download`      | Set to `vrm` to download the WASM file from VRM   | `vrm`                             |
 | `default`       | Use default display mode                          | _no value needed_                 |
 | `fullscreen`    | Force fullscreen display mode                     | _no value needed_                 |
 | `nomock`        | Always hide mockup overlay                        | _no value needed_                 |
@@ -74,5 +75,5 @@ http://venus.local/gui-v2/?colorScheme=dark&fullscreen
 
 The command-line and query parameters are defined in this files:
 
--   [`src/main.cpp`](https://github.com/victronenergy/gui-v2/blob/main/src/main.cpp)
--   [`wasm/index.html`](https://github.com/victronenergy/gui-v2/blob/main/wasm/index.html)
+- [`src/main.cpp`](https://github.com/victronenergy/gui-v2/blob/main/src/main.cpp)
+- [`wasm/index.html`](https://github.com/victronenergy/gui-v2/blob/main/wasm/index.html)
