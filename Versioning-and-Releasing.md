@@ -213,7 +213,7 @@ Inverter             # i.e. VE.Direct inverters plus Inverter RS
 Vebus                # i.e. VE.Bus services
 AC Charger
 Solar Charger
-EV Charger
+EVCS
 DCDC Converter
 Battery
 ESS
