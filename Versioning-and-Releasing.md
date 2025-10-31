@@ -38,6 +38,8 @@ Every new tag specifies a "release" of gui-v2, which may or may not be included 
 
 When a new release is made, an entry associated with that release should be added to https://github.com/victronenergy/venus-private/wiki/todo and the format of the entry should conform with the format described in https://github.com/victronenergy/venus-private/wiki/todo-way-of-working.
 
+It should contain a changelog which is generated using the one-liner script described in the [Change Log Generation](#changelog-generation) section below.
+
 For example, let's say we just tagged version vX.Y.Z in `main` branch, where there exist three commits/changes since the previous tag: "Fix bug in component C", "Add foo feature to bar", and "Fix critical bug in component D", where the first commit makes use of a path which was only added in venus-platform vA.B.C, and the second commit requires adding a new integer setting with default value 1 with path "Gui2/SomeNewSetting" to the system, we might have the following entry:
 
 ```
@@ -100,7 +102,7 @@ At this point, the developer notices that there have been a significant number o
 3) push it to the git repository remote with: `git push origin main:main`
 4) create the new tag locally with: `git tag v1.2.y`
 5) push the tag to the git repository remote with: `git push origin v1.2.y`
-6) add an entry to the release-todo wiki as described above
+6) generate a changelog and add an entry to the release-todo wiki as described above
 
 At that point, the developer is told by the Venus OS maintainer that a specific change is wanted for the backport release (i.e. v3.6x series of Venus OS).  So, they checkout the `v3.60` branch, cherry-pick the change with `git cherry-pick -x SHA1`, and then perform the following steps:
 
@@ -239,6 +241,12 @@ Lynx BMS
 ## Changelog Generation ##
 
 If all commits use the formatting and keywords specified above, generating a changelog for a release can be done with:
+```
+git log --pretty=format:%s | head -n$(git rev-list $(git describe --abbrev=0 --tags $(git rev-list --tags --skip=1 --max-count=1))..HEAD --count) | sort
+```
+if you have already tagged the release.
+
+If you have not yet tagged, you can use:
 ```
 git log --pretty=format:%s | head -n$(git rev-list $(git describe --tags --abbrev=0)..HEAD --count) | sort
 ```
