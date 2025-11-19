@@ -204,6 +204,7 @@ Switches             # i.e. switches cards view page
 # C: aggregation service or subsystem keywords
 AC System
 DC System
+AC Load
 DC Load
 Platform             # i.e. venus-platform related fix
 CAN Bus              # i.e. RV-C etc
