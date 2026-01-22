@@ -103,7 +103,7 @@ At this point, the developer notices that there have been a significant number o
 4) create the new tag locally with: `git tag v1.2.y`
 5) push the tag to the git repository remote with: `git push origin v1.2.y`
 6) ensure that the github action for the tag (NOT the commit) succeeds
-7) generate a changelog and add an entry to the release-todo wiki as described above
+7) generate a changelog (`git log v1.2.y..HEAD --oneline`) and add an entry to the release-todo wiki as described above
 
 At that point, the developer is told by the Venus OS maintainer that a specific change is wanted for the backport release (i.e. v3.6x series of Venus OS).  So, they checkout the `v3.60` branch, cherry-pick the change with `git cherry-pick -x SHA1`, and then perform the following steps:
 
