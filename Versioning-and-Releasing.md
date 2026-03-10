@@ -32,6 +32,14 @@ Once that specific version (e.g., v3.70) of Venus OS has been released, we creat
 
 Changes which are wanted also for updated releases of the the older Venus OS series (e.g. v3.7x) should be cherry-picked from `main` into the series-specific branch (e.g. `v3.70`) using `git cherry-pick -x SHA1`, and then subsequently the patch version in that branch should be bumped, and a new patch version tag should be created, to create a build for inclusion in the next update release of that (older) series of Venus OS.  That tag version specifies a "backport release" (as it is a version for a "previous" version of Venus OS other than the one which is targeted by `main` branch).
 
+### Immediately After Branching ###
+
+Note that immediately after branching, the main branch should be CLOSED to new feature PRs for some time, as the first release from the new current Venus OS version series (e.g. v3.7x) will be a bug-fix release, and since (1) content can only be backported from main to the v3.70 branch if it has been beta tested (i.e. released as a v3.80 beta); and (2) no potentially-conflicting changes can be included in the above beta, or the beta test results are potentially confounded - it becomes obvious that main should remain closed to any feature PRs until the v3.71 release has been made.
+
+If the beta test succeeds (that is, the bug is validated as fixed) the fixes can be cherry-picked from main into the backport branch.  However, if the beta test fails (that is, the bug is still present in the beta), the fix needs to be created and pushed to main, and tagged for the next beta release.  Only once the beta validates that the bug is fixed, should all of the related changes be cherry-picked from main into the backport release branch (and tagged there).
+
+Note: the reason why we branch off main, and tag new versions in main, is to get the bugfixes beta tested before they are cherry-picked into the backport version branch and tagged for the backport release.
+
 ## Releasing ##
 
 Every new tag specifies a "release" of gui-v2, which may or may not be included in a "release" of Venus OS.
