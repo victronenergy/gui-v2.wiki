@@ -253,11 +253,11 @@ Lynx BMS
 
 If all commits use the formatting and keywords specified above, generating a changelog for a release can be done with:
 ```
-git log --pretty=format:%s | head -n$(git rev-list $(git describe --abbrev=0 --tags $(git rev-list --tags --skip=1 --max-count=1))..HEAD --count) | sort
+git log --pretty=format:%s $(git tag --sort=-v:refname | sed -n 2p)..$(git tag --sort=-v:refname | sed -n 1p)^1 | sort
 ```
 if you have already tagged the release.
 
 If you have not yet tagged, you can use:
 ```
-git log --pretty=format:%s | head -n$(git rev-list $(git describe --tags --abbrev=0)..HEAD --count) | sort
+git log --pretty=format:%s $(git tag --sort=-v:refname | sed -n 1p)..HEAD | sort
 ```
