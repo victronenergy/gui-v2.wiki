@@ -111,7 +111,7 @@ At this point, the developer notices that there have been a significant number o
 4) create the new tag locally with: `git tag v1.2.y`
 5) push the tag to the git repository remote with: `git push origin v1.2.y`
 6) ensure that the github action for the tag (NOT the commit) succeeds
-7) generate a changelog (`git log v1.2.y..HEAD --oneline`) and add an entry to the release-todo wiki as described above
+7) generate a [changelog](#changelog-generation) and add an entry to the release-todo wiki as described above
 
 At that point, the developer is told by the Venus OS maintainer that a specific change is wanted for the backport release (i.e. v3.6x series of Venus OS).  So, they checkout the `v3.60` branch, cherry-pick the change with `git cherry-pick -x SHA1`, and then perform the following steps:
 
@@ -137,7 +137,7 @@ If you have any doubts: don't do anything, just ask Chris for help.
 
 ## Commit Messages ##
 
-To simplify the task of changelog generation when making a release, it is important that every commit message follows a specific form.
+To simplify the task of [changelog generation](#changelog-generation) when making a release, it is important that every commit message follows a specific form.
 
 The commit title should be prefixed with a keyword which identifies the type of device or feature being modified, followed by a colon, and then a concise summary of the change.  The entire commit title must not exceed 72 characters in length.
 
@@ -261,3 +261,5 @@ If you have not yet tagged, you can use:
 ```
 git log --pretty=format:%s $(git tag --sort=-v:refname | sed -n 1p)..HEAD | sort
 ```
+
+Then, find changes which are developer-only (e.g. build system changes, technical debt fixes, refactoring etc) and prefix them with the "Dev:" tag and move them to the bottom of the list.
