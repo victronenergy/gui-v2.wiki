@@ -56,9 +56,14 @@ For example, let's say we just tagged version vX.Y.Z in `main` branch, where the
     * venus-platform vA.B.C
     * Requires a new setting: Gui2/SomeNewSetting 1 i 0 1
   * Changelog
-    * Fix bug in component C
-    * Add foo feature to bar
-    * Fix critical bug in component D
+    * Component C
+        * Fix bug where foo does baz
+    * Component B
+        * Add foo feature
+    * Component D
+        * Fix critical bug in bar
+    * Developers
+        * Some refactoring which is not user-facing
 ```
 
 The Venus OS maintainer may then pull that updated gui-v2 version into a build for the next release of the current version of Venus OS.
@@ -93,9 +98,12 @@ If you have NOT YET cherry-picked a commit from main to the backport branch (as 
     * venus-platform vA.B.C
     * Requires a new setting: Gui2/SomeNewSetting 1 i 0 1
   * Changelog
-    * Fix bug in component C
-    * Add foo feature to bar
-    * Fix critical bug in component D (**backport candidate** not yet backported)
+    * Component C
+        * Fix bug where foo does baz
+    * Component B
+        * Add foo feature
+    * Component D
+        * Fix critical bug in bar (**backport candidate** not yet backported)
 ```
 ... or alternatively just ping someone on slack to ask about it.  This is ESPECIALLY important if the fix entails any dependency updates!!!
 
