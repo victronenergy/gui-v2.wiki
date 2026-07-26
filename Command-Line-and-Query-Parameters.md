@@ -36,7 +36,7 @@ The following options are supported (short and long forms where available):
 For WebAssembly builds, the following URL query parameters are supported (example: `?mqtt=ws://...&colorScheme=dark`):
 
 | Query Parameter | Description                                       | Example Value                     |
-| --------------- | ------------------------------------------------- | --------------------------------- |
+| --------------- | --------------------------------------------------| --------------------------------- |
 | `mqtt`          | MQTT broker address                               | `ws://192.168.5.96:9001/`         |
 | `id`            | MQTT device portal id                             | `abcdef123456`                    |
 | `shard`         | MQTT VRM webhost shard                            | `vrm` or `114`                    |
@@ -50,8 +50,9 @@ For WebAssembly builds, the following URL query parameters are supported (exampl
 | `download`      | Set to `vrm` to download the WASM file from VRM   | `vrm`                             |
 | `default`       | Use default display mode                          | _no value needed_                 |
 | `fullscreen`    | Force fullscreen display mode                     | _no value needed_                 |
-| `nomock`        | Always hide mockup overlay                        | _no value needed_                 |
-| `mock`          | Always show mockup overlay                        | _no value needed_                 |
+| `noframe`       | Always hide GX device frame                       | _no value needed_                 |
+| `frame`         | Always show GX device frame                       | _no value needed_                 |
+| `mock`          | Display mock data instead of real data            | Available configurations are in [`data/mock/conf`](https://github.com/victronenergy/gui-v2/tree/main/data/mock/conf). Just use the filename without the `.json` extension, e.g. `?mock=maximal` |
 
 ## Example Usage
 
