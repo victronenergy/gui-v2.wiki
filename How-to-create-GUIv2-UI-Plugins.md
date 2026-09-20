@@ -1,3 +1,7 @@
+NOTE: THIS IS NOT OFFICIALLY RELEASED FUNCTIONALITY; ITS PART OF A BIGGER PROJECT AND API MIGHT CHANGE.
+
+
+
 This guide explains how to add custom GUIv2 QML pages to the GUIv2. Currently UI Plugins load only on the local GX display; WASM/browser support is planned.
 
 ## Summary
