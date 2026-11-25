@@ -21,7 +21,7 @@ This guide explains how to add custom GUIv2 QML pages to the GUIv2. Currently UI
 1. Put your app in `/data/apps/available/<your-app>`.
 2. Create a subfolder `gui-v2` in the app folder to hold the generated JSON file.
 3. Put your QML pages anywhere under the app (commonly a folder like `gui-v2-source`).
-4. Use the helper script `gui-v2-plugin-compiler.py` to generate the JSON file.
+4. Use the helper script `gui-v2-plugin-compiler.py` to generate the JSON file (in the GUIv2 repository, or on the GX after installing it).
    * The helper script is not installed on the gx by default since 3.90beta15. Install it with `opkg install gui-v2-plugin-compiler` (make sure to select the correct feed and `opkg update` first).
 5. Copy the generated JSON into the `gui-v2` folder and enable the app (symlink into `/data/apps/enabled`).
 
