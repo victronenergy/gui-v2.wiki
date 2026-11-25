@@ -45,6 +45,8 @@ This guide explains how to add custom GUIv2 QML pages to the GUIv2. Currently UI
      ```bash
      cd /data/apps/available/my-app/gui-v2-source
      ```
+   - Install the plugin compiler if not done already:
+     - On a beta, first run `/opt/victronenergy/swupdate-scripts/set-feed.sh candidate` (this also moves firmware updates to the beta channel). On an official release, run `/opt/victronenergy/swupdate-scripts/resize2fs.sh` instead. Then `opkg update && opkg install gui-v2-plugin-compiler`.
    - Run the plugin compiler script located in `/opt/victronenergy/gui-v2`.
    - Examples:
 
